@@ -4,228 +4,267 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Md Wealth Resource | Sewa Kereta Shah Alam, Selangor &amp; KL</title>
-<meta name="description" content="Md Wealth Resource: sewa kereta bersih, selesa dan harga berpatutan di Shah Alam, Selangor & Kuala Lumpur. Sewa harian, mingguan & bulanan. Tempah terus melalui WhatsApp.">
+<meta name="description" content="Md Wealth Resource: sewa kereta bersih dan selesa di Shah Alam, Selangor & Kuala Lumpur. Sedan hingga Bas. Sewa harian, mingguan & bulanan. Tempah terus melalui WhatsApp.">
 <meta name="theme-color" content="#062654">
 <meta property="og:title" content="Md Wealth Resource | Sewa Kereta Selangor & KL">
-<meta property="og:description" content="Sewa kereta bersih, selesa dan harga berpatutan. Harian, mingguan & bulanan. Tempah terus melalui WhatsApp.">
+<meta property="og:description" content="Sewa kereta bersih dan selesa. Harian, mingguan & bulanan. Tempah terus melalui WhatsApp.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="img/hero.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23062654'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='%23fff' text-anchor='middle'%3EMW%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232265A2'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='%23fff' text-anchor='middle'%3EMW%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --navy:#062654; --navy-2:#0b3570; --blue:#2265A2; --sky:#7FADE0; --mist:#EAF0F7; --mist-2:#f5f8fc;
-    --ink:#0b1b33; --text:#3b4a61; --muted:#6b7a90; --line:#dde6f1; --white:#fff; --wa:#25d366;
-    --r-lg:20px; --r-md:14px; --r-sm:10px;
-    --shadow-sm:0 1px 2px rgba(6,38,84,.06),0 2px 8px rgba(6,38,84,.06);
-    --shadow:0 12px 32px -8px rgba(6,38,84,.18);
+    /* Brand palette */
+    --navy:#062654; --blue:#2265A2; --sky:#7FADE0; --mist:#EAF0F7;
+    /* Derived tones */
+    --navy-2:#0a3168; --navy-3:#0e3b7a; --blue-h:#1d5a92;
+    --ink:#062654; --text:#2c3e57; --muted:#5a6d86; --line:#cfdcec; --card:#fff;
+    --on-dark:#ffffff; --on-dark-2:#c6d6ea; --on-dark-3:#93abc9;
+    --glass:rgba(127,173,224,.10); --glass-line:rgba(127,173,224,.24);
+    /* Shape & depth */
+    --r:16px; --r-sm:12px; --r-pill:999px;
+    --sh-1:0 1px 2px rgba(6,38,84,.06),0 4px 12px rgba(6,38,84,.06);
+    --sh-2:0 16px 36px -12px rgba(6,38,84,.28);
+    /* Type */
     --head:"Plus Jakarta Sans",system-ui,sans-serif; --body:Inter,system-ui,sans-serif;
+    --fs-h1:clamp(34px,8.6vw,58px); --fs-h2:clamp(26px,6.4vw,40px); --fs-h3:18px;
+    --ease:cubic-bezier(.2,.7,.2,1);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
-  body{font-family:var(--body);font-size:16px;color:var(--text);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+  html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+  body{font-family:var(--body);font-size:16px;line-height:1.6;color:var(--text);background:var(--mist);-webkit-font-smoothing:antialiased}
   img{max-width:100%;display:block}
   a{color:inherit;text-decoration:none}
   button{font:inherit;color:inherit}
   h1,h2,h3,h4{font-family:var(--head);color:var(--ink);line-height:1.15;letter-spacing:-.02em}
   .wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 20px}
   .i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-  :focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+  :focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:6px}
 
-  /* ---------- Header ---------- */
-  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .logo{display:flex;align-items:center;gap:10px}
-  .logo .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--blue),var(--navy));color:#fff;display:grid;place-items:center;font:800 15px var(--head);letter-spacing:-.5px}
-  .logo .txt{font:800 19px/1 var(--head);color:var(--navy);letter-spacing:-.03em}
-  .logo .txt b{color:var(--blue);font-weight:800}
-  .logo small{display:block;font:600 10px/1 var(--body);letter-spacing:.22em;color:var(--muted);margin-top:5px}
-  .menu{display:none}
-  .menu a{font-weight:500;font-size:15px;color:var(--text);transition:color .15s}
-  .menu a:hover{color:var(--blue)}
-  .menu a.btn,.menu a.btn:hover{color:#fff}
-  .nav-cta{display:none}
-  .burger{width:42px;height:42px;border:1px solid var(--line);border-radius:12px;background:#fff;display:grid;place-items:center;cursor:pointer}
-  .burger .i{color:var(--navy)}
-  .menu.open{display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow);padding:8px 20px 20px}
-  .menu.open a{padding:14px 0;border-bottom:1px solid var(--mist);font-size:16px}
-  .menu.open .btn{margin-top:14px}
+  /* Sections: dark / light alternation */
+  section{padding:60px 0;position:relative}
+  .dark{background:var(--navy);color:var(--on-dark-2)}
+  .dark h1,.dark h2,.dark h3{color:var(--on-dark)}
+  .light{background:var(--mist)}
+  .head{margin-bottom:28px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font:700 12px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+  .eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:currentColor}
+  .dark .eyebrow{color:var(--sky)}
+  .head h2{font-size:var(--fs-h2);font-weight:800}
+  .head p{margin-top:12px;max-width:560px;font-size:16.5px}
+  .center{text-align:center}.center p{margin-left:auto;margin-right:auto}
+  .center .eyebrow::after{content:"";width:22px;height:2px;border-radius:2px;background:currentColor}
 
-  /* ---------- Buttons ---------- */
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 16px var(--body);padding:15px 22px;border-radius:var(--r-md);border:0;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s;min-height:52px;text-align:center}
+  /* Icon tile (one style everywhere) */
+  .tile{width:44px;height:44px;border-radius:var(--r-sm);display:grid;place-items:center;flex:none;background:var(--navy);color:var(--sky)}
+  .dark .tile{background:rgba(127,173,224,.14);color:var(--sky)}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 16px var(--body);padding:14px 22px;min-height:52px;border-radius:var(--r-sm);border:1.5px solid transparent;cursor:pointer;text-align:center;transition:background .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease),border-color .2s}
   .btn:active{transform:scale(.98)}
-  .btn-primary{background:var(--navy);color:#fff;box-shadow:0 8px 20px -6px rgba(6,38,84,.5)}
-  .btn-primary:hover{background:var(--navy-2)}
-  .btn-soft{background:var(--mist);color:var(--navy)}
-  .btn-soft:hover{background:#dde8f4}
-  .btn-outline{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
-  .btn-outline:hover{border-color:var(--sky)}
-  .btn-wa{background:var(--wa);color:#fff;box-shadow:0 8px 20px -6px rgba(37,211,102,.6)}
+  .btn .i{transition:transform .2s var(--ease)}
+  .btn:hover .i-arrow{transform:translateX(3px)}
+  .btn-primary{background:var(--blue);color:#fff;box-shadow:0 10px 22px -10px rgba(34,101,162,.8)}
+  .btn-primary:hover{background:var(--blue-h)}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(127,173,224,.55)}
+  .btn-ghost:hover{border-color:var(--sky);background:rgba(127,173,224,.1)}
+  .btn-soft{background:var(--mist);color:var(--navy);border-color:var(--line)}
+  .btn-soft:hover{border-color:var(--sky)}
+  .btn-light{background:#fff;color:var(--navy)}
+  .btn-light:hover{background:var(--mist)}
   .btn-block{width:100%}
 
-  /* ---------- Hero ---------- */
-  .hero{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 100% 0%,var(--mist) 0%,#fff 60%);padding:32px 0 48px}
-  .hero::before{content:"";position:absolute;width:520px;height:520px;right:-220px;top:-200px;border-radius:50%;background:radial-gradient(circle,rgba(127,173,224,.35),transparent 70%);pointer-events:none}
-  .hero .grid{position:relative;display:grid;gap:32px}
-  .chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);color:var(--navy);font-weight:600;font-size:13px;padding:7px 14px 7px 10px;border-radius:999px;box-shadow:var(--shadow-sm)}
-  .chip .i{width:16px;height:16px;color:var(--blue)}
-  .hero h1{font-size:clamp(34px,9vw,60px);font-weight:800;margin:18px 0 16px}
-  .hero h1 em{font-style:normal;color:var(--blue)}
-  .hero .lead{font-size:17px;max-width:540px}
-  .hero .lead strong{color:var(--navy);font-weight:600}
-  .cta{display:grid;gap:12px;margin-top:26px;max-width:460px}
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:28px;max-width:460px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 8px;box-shadow:var(--shadow-sm)}
-  .stats div{text-align:center}
-  .stats div+div{border-left:1px solid var(--line)}
-  .stats b{display:block;font:800 22px var(--head);color:var(--navy)}
-  .stats span{font-size:12.5px;color:var(--muted)}
+  /* ---------- Header ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(6,38,84,.94);backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid rgba(127,173,224,.16)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo .mark{width:38px;height:38px;border-radius:11px;background:var(--blue);color:#fff;display:grid;place-items:center;font:800 15px var(--head);letter-spacing:-.5px;box-shadow:inset 0 0 0 1px rgba(127,173,224,.4)}
+  .logo .txt{font:800 19px/1 var(--head);color:#fff;letter-spacing:-.03em}
+  .logo .txt b{color:var(--sky);font-weight:800}
+  .logo small{display:block;font:600 10px/1 var(--body);letter-spacing:.24em;color:var(--on-dark-3);margin-top:5px}
+  .menu{display:none}
+  .menu a{font-weight:500;font-size:15px;color:var(--on-dark-2);transition:color .15s}
+  .menu a:hover{color:#fff}
+  .menu a.btn,.menu a.btn:hover{color:#fff}
+  .nav-cta{display:none}
+  .burger{width:42px;height:42px;border:1px solid rgba(127,173,224,.3);border-radius:var(--r-sm);background:transparent;display:grid;place-items:center;cursor:pointer;color:#fff}
+  .menu.open{display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:var(--navy);border-bottom:1px solid rgba(127,173,224,.2);box-shadow:var(--sh-2);padding:6px 20px 20px;animation:drop .25s var(--ease)}
+  .menu.open a{padding:14px 0;border-bottom:1px solid rgba(127,173,224,.14);font-size:16px}
+  .menu.open .btn{margin-top:16px;border-bottom:0}
+  @keyframes drop{from{opacity:0;transform:translateY(-6px)}}
+
+  /* ---------- Hero (dark) ---------- */
+  .hero{background:radial-gradient(90% 60% at 100% 0%,rgba(34,101,162,.55) 0%,transparent 60%),radial-gradient(70% 50% at 0% 100%,rgba(127,173,224,.16) 0%,transparent 60%),var(--navy);padding:36px 0 56px;overflow:hidden}
+  .hero .grid{display:grid;gap:32px}
+  .chip{display:inline-flex;align-items:center;gap:8px;background:var(--glass);border:1px solid var(--glass-line);color:var(--on-dark-2);font-weight:500;font-size:13px;padding:7px 14px 7px 10px;border-radius:var(--r-pill)}
+  .chip .i{width:16px;height:16px;color:var(--sky)}
+  .hero h1{font-size:var(--fs-h1);font-weight:800;margin:18px 0 16px}
+  .hero h1 em{font-style:normal;color:var(--sky)}
+  .hero .lead{font-size:17px;max-width:520px;color:var(--on-dark-2)}
+  .cta{display:grid;gap:12px;margin-top:26px}
+
+  /* Highlights (stats) */
+  .highlights{display:grid;gap:12px;margin-top:28px}
+  .hl{display:flex;gap:14px;align-items:center;padding:16px;border-radius:var(--r);background:var(--glass);border:1px solid var(--glass-line);transition:transform .25s var(--ease),border-color .25s}
+  .hl:hover{transform:translateY(-2px);border-color:rgba(127,173,224,.5)}
+  .hl b{display:block;font:700 17px/1.25 var(--head);color:#fff}
+  .hl span.sub{display:block;font-size:13.5px;color:var(--on-dark-3);margin-top:3px}
+  .hl.feat{background:linear-gradient(135deg,var(--blue) 0%,#1b578d 100%);border-color:transparent;flex-direction:column;align-items:flex-start;box-shadow:0 18px 36px -18px rgba(34,101,162,.9)}
+  .hl.feat .top{display:flex;gap:14px;align-items:center}
+  .hl.feat .tile{background:rgba(255,255,255,.14);color:#fff}
+  .hl.feat span.sub{color:#d6e4f4}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tags i{font-style:normal;font-size:12.5px;font-weight:600;color:#fff;background:rgba(6,38,84,.35);border:1px solid rgba(127,173,224,.35);padding:4px 10px;border-radius:var(--r-pill)}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .pair .hl{flex-direction:column;align-items:flex-start;gap:12px}
+  .periods{display:flex;flex-wrap:wrap;gap:5px}
+  .periods i{font-style:normal;font:700 13px/1 var(--head);color:#fff;background:rgba(127,173,224,.16);border:1px solid rgba(127,173,224,.3);padding:5px 9px;border-radius:var(--r-pill)}
+
   .hero-media{position:relative}
-  .hero-media img{width:100%;aspect-ratio:4/3.4;object-fit:cover;border-radius:24px;box-shadow:0 28px 60px -20px rgba(6,38,84,.45)}
-  .quick{position:absolute;left:14px;right:14px;bottom:14px;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.96);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow);transition:transform .15s}
-  .quick:hover{transform:translateY(-2px)}
-  .quick .ic{width:42px;height:42px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;flex:none}
-  .quick b{display:block;font:700 15px var(--head);color:var(--ink)}
-  .quick span{font-size:13px;color:var(--muted)}
-  .quick .go{margin-left:auto;width:34px;height:34px;border-radius:50%;background:var(--mist);color:var(--navy);display:grid;place-items:center;flex:none}
-  .quick .go .i{width:18px;height:18px}
+  .hero-media img{width:100%;aspect-ratio:4/3.4;object-fit:cover;border-radius:22px;box-shadow:0 30px 60px -24px rgba(0,0,0,.6);outline:1px solid rgba(127,173,224,.25);outline-offset:6px}
+  .quick{position:absolute;left:14px;right:14px;bottom:14px;display:flex;align-items:center;gap:12px;background:var(--mist);border-radius:var(--r);padding:12px 14px;box-shadow:var(--sh-2);transition:transform .25s var(--ease)}
+  .quick:hover{transform:translateY(-3px)}
+  .quick .tile{width:42px;height:42px;background:var(--blue);color:#fff}
+  .quick b{display:block;font:700 15px var(--head);color:var(--navy)}
+  .quick span.s{font-size:13px;color:var(--muted)}
+  .quick .go{margin-left:auto;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;flex:none;transition:transform .2s var(--ease)}
+  .quick:hover .go{transform:translateX(3px)}
+  .quick .go .i{width:17px;height:17px}
 
-  /* ---------- Sections ---------- */
-  section{padding:56px 0}
-  .head{margin:0 0 28px}
-  .eyebrow{display:inline-block;font:700 12px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
-  .head h2{font-size:clamp(26px,6.5vw,40px);font-weight:800}
-  .head p{margin-top:10px;max-width:560px}
-  .center{text-align:center}.center p{margin-left:auto;margin-right:auto}
-
-  /* ---------- Fleet ---------- */
-  #kereta{background:var(--mist-2);border-top:1px solid var(--line)}
+  /* ---------- Fleet (light) ---------- */
   .search{position:relative;margin-bottom:14px}
-  .search .i{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted)}
-  .search input{width:100%;font:500 16px var(--body);padding:15px 46px 15px 46px;border:1.5px solid var(--line);border-radius:var(--r-md);background:#fff;color:var(--ink);box-shadow:var(--shadow-sm)}
-  .search input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(127,173,224,.3)}
+  .search>.i{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--blue)}
+  .search input{width:100%;font:500 16px var(--body);padding:15px 48px 15px 46px;border:1.5px solid var(--line);border-radius:var(--r-sm);background:#fff;color:var(--ink);box-shadow:var(--sh-1);transition:border-color .2s,box-shadow .2s}
+  .search input::placeholder{color:#7d8fa7}
+  .search input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(127,173,224,.35)}
   .search input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
   .search .clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:var(--mist);color:var(--navy);display:none;place-items:center;cursor:pointer}
-  .search .clear .i{position:static;transform:none;width:16px;height:16px;color:var(--navy)}
+  .search .clear .i{width:16px;height:16px}
   .search.has .clear{display:grid}
-  .cats{display:flex;gap:8px;overflow-x:auto;padding:2px 20px 14px;margin:0 -20px 10px;scrollbar-width:none;scroll-snap-type:x proximity}
+  .cats{display:flex;gap:8px;overflow-x:auto;padding:2px 20px 14px;margin:0 -20px 8px;scrollbar-width:none;scroll-snap-type:x proximity}
   .cats::-webkit-scrollbar{display:none}
-  .cats button{flex:none;scroll-snap-align:start;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:#fff;padding:9px 14px;border-radius:999px;font-weight:600;font-size:14px;cursor:pointer;color:var(--text);transition:all .15s}
-  .cats button span{font-size:12px;font-weight:600;color:var(--muted);background:var(--mist);border-radius:999px;padding:1px 7px}
+  .cats button{flex:none;scroll-snap-align:start;display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:#fff;padding:9px 14px;border-radius:var(--r-pill);font-weight:600;font-size:14px;cursor:pointer;color:var(--navy);transition:all .2s var(--ease)}
+  .cats button:hover{border-color:var(--sky)}
+  .cats button span{font-size:12px;font-weight:600;color:var(--blue);background:var(--mist);border-radius:var(--r-pill);padding:1px 7px}
   .cats button.on{background:var(--navy);border-color:var(--navy);color:#fff}
-  .cats button.on span{background:rgba(255,255,255,.18);color:#fff}
-  .result{font-size:14px;color:var(--muted);margin-bottom:16px}
-  .result b{color:var(--ink)}
+  .cats button.on span{background:var(--blue);color:#fff}
+  .result{font-size:14px;color:var(--muted);margin-bottom:16px;min-height:22px}
+  .result b{color:var(--navy)}
   .cars{display:grid;gap:18px}
-  .car{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s}
-  .car:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-  .car .ph{position:relative;background:var(--mist)}
-  .car .ph img{width:100%;aspect-ratio:16/10;object-fit:cover}
-  .car .cat{position:absolute;top:12px;left:12px;background:rgba(6,38,84,.88);color:#fff;font-weight:600;font-size:12px;padding:5px 11px;border-radius:999px;backdrop-filter:blur(4px)}
+  .car{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh-1);transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s;animation:pop .4s var(--ease) both}
+  .car:hover{transform:translateY(-4px);box-shadow:var(--sh-2);border-color:var(--sky)}
+  @keyframes pop{from{opacity:0;transform:translateY(10px)}}
+  .car .ph{position:relative;background:var(--navy);overflow:hidden}
+  .car .ph img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .5s var(--ease)}
+  .car:hover .ph img{transform:scale(1.04)}
+  .car .cat{position:absolute;top:12px;left:12px;background:var(--navy);color:#fff;font-weight:600;font-size:12px;padding:5px 11px;border-radius:var(--r-pill);border:1px solid rgba(127,173,224,.4)}
   .car .body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
-  .car h3{font-size:19px;font-weight:700}
-  .car .tagline{font-size:14px;color:var(--muted);margin:2px 0 14px}
+  .car h3{font-size:var(--fs-h3);font-weight:700}
+  .car .tagline{font-size:14px;color:var(--muted);margin:3px 0 14px}
   .specs{display:flex;gap:8px;flex-wrap:wrap}
-  .specs span{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--text);background:var(--mist-2);border:1px solid var(--line);padding:5px 10px;border-radius:8px}
+  .specs span{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--text);background:var(--mist);padding:5px 10px;border-radius:8px}
   .specs .i{width:15px;height:15px;color:var(--blue)}
-  .car .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+  .car .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:16px}
+  .car .specs{margin-bottom:16px}
+  .car .foot{border-top:1px solid var(--mist)}
   .price small{display:block;font-size:12px;color:var(--muted)}
   .price b{font:800 22px var(--head);color:var(--navy)}
   .price b sub{font:500 13px var(--body);color:var(--muted);vertical-align:baseline;margin-left:2px}
-  .price b.ask{font-size:17px}
-  .car .btn{min-height:46px;padding:11px 16px;font-size:15px}
-  .empty{display:none;text-align:center;background:#fff;border:1.5px dashed var(--sky);border-radius:var(--r-lg);padding:32px 22px}
-  .empty.show{display:block}
-  .empty .ic{width:56px;height:56px;border-radius:16px;background:var(--mist);color:var(--blue);display:grid;place-items:center;margin:0 auto 14px}
-  .empty .ic .i{width:26px;height:26px}
+  .price b.ask{font-size:16px;color:var(--blue)}
+  .car .btn{min-height:44px;padding:10px 18px;font-size:15px}
+  .empty{display:none;text-align:center;background:#fff;border:1.5px dashed var(--sky);border-radius:var(--r);padding:32px 22px}
+  .empty.show{display:block;animation:pop .35s var(--ease)}
+  .empty .tile{width:56px;height:56px;margin:0 auto 14px}
+  .empty .tile .i{width:26px;height:26px}
   .empty h3{font-size:20px;margin-bottom:6px}
   .empty p{font-size:15px;margin-bottom:18px}
   .empty .acts{display:grid;gap:10px;max-width:360px;margin:0 auto}
 
-  /* ---------- Plans ---------- */
-  .plans{display:grid;gap:16px}
-  .plan{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:24px 22px;position:relative;box-shadow:var(--shadow-sm)}
-  .plan.feat{background:linear-gradient(160deg,var(--navy),#0d3a78);border-color:transparent;color:#cfdcec;box-shadow:var(--shadow)}
-  .plan.feat h3{color:#fff}
-  .plan .tag{position:absolute;top:22px;right:20px;background:var(--sky);color:var(--navy);font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px}
-  .plan .ic{width:44px;height:44px;border-radius:12px;background:var(--mist);color:var(--blue);display:grid;place-items:center;margin-bottom:14px}
-  .plan.feat .ic{background:rgba(255,255,255,.12);color:#fff}
+  /* ---------- Plans (dark) ---------- */
+  .plans{display:grid;gap:14px}
+  .plan{border-radius:var(--r);padding:24px 22px;background:var(--glass);border:1px solid var(--glass-line);position:relative;transition:transform .3s var(--ease),border-color .3s}
+  .plan:hover{transform:translateY(-4px);border-color:rgba(127,173,224,.5)}
+  .plan.feat{background:linear-gradient(150deg,var(--blue),#1b578d);border-color:transparent;box-shadow:0 22px 40px -20px rgba(34,101,162,.9)}
+  .plan.feat .tile{background:rgba(255,255,255,.15);color:#fff}
+  .plan .tile{margin-bottom:16px}
+  .plan .tag{position:absolute;top:24px;right:20px;background:var(--mist);color:var(--navy);font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:var(--r-pill)}
   .plan h3{font-size:21px}
-  .plan p{font-size:14.5px;margin:6px 0 16px}
-  .plan ul{list-style:none;display:grid;gap:9px;margin-bottom:20px;font-size:14.5px}
-  .plan li{display:flex;gap:9px;align-items:flex-start}
-  .plan li .i{width:18px;height:18px;color:var(--blue);margin-top:2px}
-  .plan.feat li .i{color:var(--sky)}
-  .plan.feat .btn-soft{background:#fff}
+  .plan p{font-size:14.5px;margin:6px 0 16px;color:var(--on-dark-2)}
+  .plan.feat p,.plan.feat li{color:#e1ecf8}
+  .plan ul{list-style:none;display:grid;gap:10px;margin-bottom:22px;font-size:14.5px}
+  .plan li{display:flex;gap:10px;align-items:flex-start}
+  .plan li .i{width:18px;height:18px;color:var(--sky);margin-top:2px}
+  .plan.feat li .i{color:#fff}
 
-  /* ---------- Why ---------- */
-  #kenapa{background:var(--mist-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  /* ---------- Why (light) ---------- */
   .why{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .why .it{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 16px}
-  .why .ic{width:42px;height:42px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;margin-bottom:12px}
-  .why h3{font-size:16px;margin-bottom:4px}
-  .why p{font-size:13.5px;line-height:1.5}
+  .why .it{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 16px;transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s}
+  .why .it:hover{transform:translateY(-3px);box-shadow:var(--sh-2);border-color:var(--sky)}
+  .why .tile{margin-bottom:14px}
+  .why h3{font-size:16px;margin-bottom:5px}
+  .why p{font-size:13.5px;line-height:1.55;color:var(--muted)}
 
-  /* ---------- Gallery ---------- */
+  /* ---------- Gallery (dark) ---------- */
   .gallery{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 12px;margin:0 -20px;scrollbar-width:none}
   .gallery::-webkit-scrollbar{display:none}
-  .rev{flex:0 0 82%;scroll-snap-align:center;border-radius:var(--r-lg);overflow:hidden;position:relative;background:#0b1b33;box-shadow:var(--shadow)}
-  .rev img{width:100%;aspect-ratio:4/4.4;object-fit:cover}
-  .rev .cap{position:absolute;inset:auto 0 0 0;padding:56px 18px 18px;background:linear-gradient(transparent,rgba(6,20,45,.92));color:#e6eef8}
-  .stars{display:flex;gap:2px;color:#f5c542}
-  .stars .i{width:16px;height:16px;fill:currentColor;stroke:none}
-  .rev .cap p{font-size:14.5px;margin-top:6px;line-height:1.5}
+  .rev{flex:0 0 82%;scroll-snap-align:center;border-radius:var(--r);overflow:hidden;position:relative;background:var(--navy-2);border:1px solid var(--glass-line)}
+  .rev img{width:100%;aspect-ratio:4/4.4;object-fit:cover;transition:transform .6s var(--ease)}
+  .rev:hover img{transform:scale(1.04)}
+  .rev .cap{position:absolute;inset:auto 0 0 0;padding:60px 18px 18px;background:linear-gradient(transparent,rgba(6,38,84,.95));color:var(--on-dark-2)}
+  .stars{display:flex;gap:2px;color:var(--sky)}
+  .stars .i{width:15px;height:15px;fill:currentColor;stroke:none}
+  .rev .cap p{font-size:14.5px;margin-top:6px;line-height:1.5;color:#fff}
   .rev .cap small{display:block;font-size:12.5px;color:var(--sky);margin-top:6px;font-weight:600}
 
-  /* ---------- Form ---------- */
-  #tempah{background:linear-gradient(180deg,var(--navy) 0%,#0a3066 100%);position:relative;overflow:hidden}
-  #tempah::before{content:"";position:absolute;width:480px;height:480px;left:-200px;top:-160px;border-radius:50%;background:radial-gradient(circle,rgba(127,173,224,.25),transparent 70%)}
-  #tempah .head h2{color:#fff} #tempah .head p{color:#c3d3e8} #tempah .eyebrow{color:var(--sky)}
-  .steps{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:16px}
-  .steps span{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#d9e5f3;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);padding:6px 12px;border-radius:999px}
-  .steps b{width:20px;height:20px;border-radius:50%;background:var(--sky);color:var(--navy);display:grid;place-items:center;font-size:11.5px}
-  .formcard{position:relative;max-width:660px;margin:0 auto;background:#fff;border-radius:24px;padding:24px 18px;box-shadow:0 30px 60px -12px rgba(0,0,0,.4)}
+  /* ---------- Booking (light) ---------- */
+  .steps{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .steps span{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:500;color:var(--navy);background:#fff;border:1px solid var(--line);padding:6px 12px 6px 6px;border-radius:var(--r-pill)}
+  .steps b{width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:11.5px}
+  .formcard{max-width:660px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 18px;box-shadow:var(--sh-2);position:relative;overflow:hidden}
+  .formcard::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--navy),var(--blue),var(--sky))}
   .grid2{display:grid;gap:0 14px}
   .f{margin-bottom:16px}
-  .f label{display:block;font-weight:600;font-size:14px;color:var(--ink);margin-bottom:6px}
+  .f label{display:block;font-weight:600;font-size:14px;color:var(--navy);margin-bottom:6px}
   .f label em{color:var(--blue);font-style:normal}
-  .f input,.f select,.f textarea{width:100%;font:500 16px var(--body);padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--mist-2);color:var(--ink);min-height:50px;-webkit-appearance:none;appearance:none}
+  .f input,.f select,.f textarea{width:100%;font:500 16px var(--body);padding:13px 14px;border:1.5px solid var(--line);border-radius:var(--r-sm);background:var(--mist);color:var(--ink);min-height:50px;-webkit-appearance:none;appearance:none;transition:border-color .2s,box-shadow .2s,background .2s}
+  .f input::placeholder,.f textarea::placeholder{color:#7d8fa7}
   .f select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%232265A2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:44px}
-  .f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(127,173,224,.3)}
+  .f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(127,173,224,.35)}
   .f .hint{font-size:12.5px;color:var(--muted);margin-top:6px}
-  .other{display:none;background:var(--mist);border:1px solid var(--line);border-radius:12px;padding:14px;margin:-4px 0 16px}
-  .other.show{display:block}
+  .other{display:none;background:var(--mist);border:1px solid var(--sky);border-radius:var(--r-sm);padding:14px;margin:-4px 0 16px}
+  .other.show{display:block;animation:pop .3s var(--ease)}
   .other .f{margin:0}
   .other input{background:#fff}
   .safe{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:var(--muted);margin-top:12px}
-  .safe .i{width:15px;height:15px}
+  .safe .i{width:15px;height:15px;color:var(--blue)}
 
-  /* ---------- Footer ---------- */
-  footer{background:#041a3a;color:#b4c4d9;padding:48px 0 24px}
+  /* ---------- Footer (dark) ---------- */
+  footer{background:var(--navy);color:var(--on-dark-2);padding:52px 0 24px;border-top:1px solid rgba(127,173,224,.18)}
   .fgrid{display:grid;gap:32px}
-  footer .logo .txt{color:#fff} footer .logo .txt b{color:var(--sky)} footer .logo small{color:#8193ab}
-  footer .logo .mark{background:linear-gradient(135deg,var(--sky),var(--blue))}
   footer p{font-size:14.5px;margin-top:14px;max-width:360px}
   footer h4{color:#fff;font-size:14px;font-weight:700;letter-spacing:.04em;margin-bottom:14px}
   footer ul{list-style:none;display:grid;gap:10px;font-size:14.5px}
   footer li{display:flex;align-items:center;gap:10px}
   footer li .i{width:17px;height:17px;color:var(--sky)}
+  footer a{transition:color .15s}
   footer a:hover{color:#fff}
-  .wa-link{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:600}
-  .copy{border-top:1px solid rgba(255,255,255,.08);margin-top:36px;padding-top:20px;font-size:13px;text-align:center;color:#8193ab}
+  .wa-link{color:#fff;font-weight:600;text-decoration:underline;text-decoration-color:var(--sky);text-underline-offset:3px}
+  .copy{border-top:1px solid rgba(127,173,224,.14);margin-top:36px;padding-top:20px;font-size:13px;text-align:center;color:var(--on-dark-3)}
 
-  .reveal{opacity:0;transform:translateY(18px);transition:opacity .5s ease, transform .5s ease}
+  /* Scroll reveal */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
   .reveal.in{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 
   /* ---------- Larger screens ---------- */
   @media (min-width:640px){
     .cars{grid-template-columns:repeat(2,1fr)}
-    .cta{grid-template-columns:auto auto;justify-content:start;max-width:none}
+    .cta{grid-template-columns:auto auto;justify-content:start}
     .cta .btn{white-space:nowrap}
     .grid2{grid-template-columns:1fr 1fr}
-    .formcard{padding:32px 30px}
+    .formcard{padding:34px 30px 30px}
     .rev{flex-basis:46%}
     .empty .acts{grid-template-columns:1fr 1fr;max-width:460px}
   }
@@ -235,14 +274,14 @@
     .burger{display:none}
     .nav{height:72px}
     html{scroll-padding-top:84px}
-    .hero{padding:64px 0 80px}
-    .hero .grid{grid-template-columns:1.05fr .95fr;align-items:center;gap:56px}
-    section{padding:88px 0}
-    .head{margin-bottom:36px}
+    section{padding:96px 0}
+    .hero{padding:72px 0 88px}
+    .hero .grid{grid-template-columns:1.05fr .95fr;align-items:center;gap:60px}
+    .head{margin-bottom:40px}
     .cars{grid-template-columns:repeat(3,1fr);gap:22px}
-    .cats{flex-wrap:wrap;overflow:visible;margin:0 0 10px;padding:2px 0 14px}
-    .fleet-top{display:flex;align-items:flex-start;justify-content:space-between;gap:24px}
-    .fleet-top .search{flex:0 0 340px;margin-top:6px}
+    .cats{flex-wrap:wrap;overflow:visible;margin:0 0 8px;padding:2px 0 14px}
+    .fleet-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+    .fleet-top .search{flex:0 0 340px;margin-bottom:40px}
     .plans{grid-template-columns:repeat(3,1fr);gap:20px}
     .why{grid-template-columns:repeat(4,1fr);gap:18px}
     .why .it{padding:24px 22px}
@@ -261,7 +300,7 @@
   <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M3 22h12"/><path d="M4 9h10"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9.83a2 2 0 0 0-.59-1.42L18 5"/></symbol>
   <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
-  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
@@ -296,40 +335,55 @@
 </header>
 
 <main>
-<section class="hero">
+<section class="hero dark">
   <div class="wrap grid">
     <div>
-      <span class="chip"><svg class="i"><use href="#i-pin"/></svg>Shah Alam · Selangor · Kuala Lumpur</span>
-      <h1>Sewa Kereta <em>Selesa</em>, Harga Memang <em>Ngam.</em></h1>
-      <p class="lead">Tak nak pening dapat kereta aircond panas, bau kepam atau tunggu lama? Kami jamin <strong>kereta bersih, wangi &amp; terjaga</strong>. Ambil kunci, terus jalan.</p>
-      <div class="cta">
+      <span class="chip reveal"><svg class="i"><use href="#i-pin"/></svg>Shah Alam · Selangor · Kuala Lumpur</span>
+      <h1 class="reveal">Sewa kereta <em>bersih &amp; selesa</em>, tanpa leceh.</h1>
+      <p class="lead reveal">Setiap kereta dijaga rapi untuk perjalanan anda. Pilih kereta, isi borang, dan tempahan terus sampai ke WhatsApp kami.</p>
+      <div class="cta reveal">
         <a href="#kereta" class="btn btn-primary"><svg class="i"><use href="#i-car"/></svg>Pilih Kereta</a>
-        <a href="#tempah" class="btn btn-outline">Cek Harga &amp; Tempah<svg class="i"><use href="#i-arrow"/></svg></a>
+        <a href="#tempah" class="btn btn-ghost">Semak Harga &amp; Tempah<svg class="i i-arrow"><use href="#i-arrow"/></svg></a>
       </div>
-      <div class="stats">
-        <div><b id="statCars">7</b><span>Model kereta</span></div>
-        <div><b>24/7</b><span>Sentiasa buka</span></div>
-        <div><b>3</b><span>Pakej sewa</span></div>
+
+      <div class="highlights reveal" aria-label="Ringkasan servis">
+        <div class="hl feat">
+          <div class="top">
+            <span class="tile"><svg class="i"><use href="#i-car"/></svg></span>
+            <div><b>Sedan hingga Bas</b><span class="sub">Pilihan kenderaan untuk setiap keperluan</span></div>
+          </div>
+          <div class="tags"><i>Sedan</i><i>Hatchback</i><i>MPV</i><i>SUV</i><i>4x4</i><i>Van</i><i>Bas</i></div>
+        </div>
+        <div class="pair">
+          <div class="hl">
+            <span class="tile"><svg class="i"><use href="#i-clock"/></svg></span>
+            <div><b>24 Jam</b><span class="sub">Sentiasa beroperasi</span></div>
+          </div>
+          <div class="hl">
+            <span class="tile"><svg class="i"><use href="#i-cal"/></svg></span>
+            <div><span class="periods"><i>Harian</i><i>Mingguan</i><i>Bulanan</i></span><span class="sub">Ikut tempoh anda</span></div>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="hero-media">
+    <div class="hero-media reveal">
       <img src="img/hero.jpg" alt="Toyota Innova putih Md Wealth Resource" fetchpriority="high">
       <a href="#tempah" class="quick">
-        <span class="ic"><svg class="i"><use href="#i-zap"/></svg></span>
-        <span><b>Tempah Pantas</b><span>Isi borang, terus ke WhatsApp</span></span>
+        <span class="tile"><svg class="i"><use href="#i-zap"/></svg></span>
+        <span><b>Tempah Pantas</b><span class="s">Isi borang, terus ke WhatsApp</span></span>
         <span class="go"><svg class="i"><use href="#i-arrow"/></svg></span>
       </a>
     </div>
   </div>
 </section>
 
-<section id="kereta">
+<section id="kereta" class="light">
   <div class="wrap">
     <div class="fleet-top">
       <div class="head reveal">
         <span class="eyebrow">Senarai Kereta</span>
-        <h2>Pilih Kereta Ikut Bajet &amp; Keperluan</h2>
-        <p>Dari hatchback jimat minyak sampai MPV untuk keluarga besar.</p>
+        <h2>Kereta yang sesuai untuk setiap perjalanan</h2>
+        <p>Cari ikut nama atau tapis ikut kategori.</p>
       </div>
       <div class="search" id="searchBox">
         <svg class="i"><use href="#i-search"/></svg>
@@ -341,89 +395,89 @@
     <p class="result" id="result" aria-live="polite"></p>
     <div class="cars" id="cars"></div>
     <div class="empty" id="empty">
-      <div class="ic"><svg class="i"><use href="#i-search"/></svg></div>
+      <div class="tile"><svg class="i"><use href="#i-search"/></svg></div>
       <h3>Tak jumpa kereta yang korang nak?</h3>
-      <p id="emptyMsg">Beritahu kami model yang dicari. Kami akan cuba sediakan untuk korang.</p>
+      <p id="emptyMsg">Beritahu kami model yang dicari dan kami akan semak untuk anda.</p>
       <div class="acts">
-        <button type="button" class="btn btn-primary" id="requestBtn">Request Kereta Ni<svg class="i"><use href="#i-arrow"/></svg></button>
+        <button type="button" class="btn btn-primary" id="requestBtn">Request Kereta Ni<svg class="i i-arrow"><use href="#i-arrow"/></svg></button>
         <button type="button" class="btn btn-soft" id="resetBtn">Lihat Semua Kereta</button>
       </div>
     </div>
   </div>
 </section>
 
-<section id="pakej">
+<section id="pakej" class="dark">
   <div class="wrap">
     <div class="head center reveal">
-      <span class="eyebrow">Pakej Sewa Kenderaan</span>
-      <h2>Sewa Ikut Tempoh Yang Sesuai</h2>
-      <p>Harian, mingguan atau bulanan. Lagi lama sewa, lagi berbaloi kadarnya.</p>
+      <span class="eyebrow">Pakej Sewa</span>
+      <h2>Sewa ikut tempoh anda</h2>
+      <p>Sehari untuk urusan kerja, seminggu untuk percutian, atau sebulan untuk kegunaan harian.</p>
     </div>
     <div class="plans">
       <div class="plan reveal">
-        <div class="ic"><svg class="i"><use href="#i-clock"/></svg></div>
-        <h3>Sewa Harian</h3>
-        <p>Untuk trip sehari, urusan kerja atau kereta masuk workshop.</p>
-        <ul><li><svg class="i"><use href="#i-check"/></svg>Kadar dari RM140/hari</li><li><svg class="i"><use href="#i-check"/></svg>Ambil &amp; pulang ikut masa korang</li><li><svg class="i"><use href="#i-check"/></svg>Sesuai untuk business trip</li></ul>
-        <a class="btn btn-soft btn-block" href="#tempah" data-plan="Harian">Pilih Harian</a>
+        <div class="tile"><svg class="i"><use href="#i-clock"/></svg></div>
+        <h3>Harian</h3>
+        <p>Untuk urusan sehari atau ketika kereta anda di bengkel.</p>
+        <ul><li><svg class="i"><use href="#i-check"/></svg>Kadar dari RM140/hari</li><li><svg class="i"><use href="#i-check"/></svg>Masa ambil &amp; pulang fleksibel</li><li><svg class="i"><use href="#i-check"/></svg>Sesuai untuk perjalanan kerja</li></ul>
+        <a class="btn btn-ghost btn-block" href="#tempah" data-plan="Harian">Pilih Harian</a>
       </div>
       <div class="plan feat reveal">
         <span class="tag">Paling Popular</span>
-        <div class="ic"><svg class="i"><use href="#i-cal"/></svg></div>
-        <h3>Sewa Mingguan</h3>
-        <p>Balik kampung, cuti keluarga atau outstation panjang.</p>
-        <ul><li><svg class="i"><use href="#i-check"/></svg>Kadar harian lebih rendah</li><li><svg class="i"><use href="#i-check"/></svg>Penghantaran percuma (T&amp;C)</li><li><svg class="i"><use href="#i-check"/></svg>Sesuai untuk family trip</li></ul>
-        <a class="btn btn-soft btn-block" href="#tempah" data-plan="Mingguan">Pilih Mingguan</a>
+        <div class="tile"><svg class="i"><use href="#i-cal"/></svg></div>
+        <h3>Mingguan</h3>
+        <p>Untuk balik kampung, cuti keluarga atau tugasan luar.</p>
+        <ul><li><svg class="i"><use href="#i-check"/></svg>Lebih berbaloi berbanding harian</li><li><svg class="i"><use href="#i-check"/></svg>Selesa untuk perjalanan jauh</li><li><svg class="i"><use href="#i-check"/></svg>Sesuai untuk keluarga</li></ul>
+        <a class="btn btn-light btn-block" href="#tempah" data-plan="Mingguan">Pilih Mingguan</a>
       </div>
       <div class="plan reveal">
-        <div class="ic"><svg class="i"><use href="#i-car"/></svg></div>
-        <h3>Sewa Bulanan</h3>
-        <p>Kereta harian tanpa komitmen loan. Kos tetap setiap bulan.</p>
-        <ul><li><svg class="i"><use href="#i-check"/></svg>Kadar paling berbaloi</li><li><svg class="i"><use href="#i-check"/></svg>Kereta terjaga &amp; diservis</li><li><svg class="i"><use href="#i-check"/></svg>Sesuai untuk kerja harian</li></ul>
-        <a class="btn btn-soft btn-block" href="#tempah" data-plan="Bulanan">Pilih Bulanan</a>
+        <div class="tile"><svg class="i"><use href="#i-car"/></svg></div>
+        <h3>Bulanan</h3>
+        <p>Kereta untuk kegunaan harian tanpa komitmen pinjaman.</p>
+        <ul><li><svg class="i"><use href="#i-check"/></svg>Kadar paling berbaloi</li><li><svg class="i"><use href="#i-check"/></svg>Kos tetap setiap bulan</li><li><svg class="i"><use href="#i-check"/></svg>Sesuai untuk ulang-alik kerja</li></ul>
+        <a class="btn btn-ghost btn-block" href="#tempah" data-plan="Bulanan">Pilih Bulanan</a>
       </div>
     </div>
   </div>
 </section>
 
-<section id="kenapa">
+<section id="kenapa" class="light">
   <div class="wrap">
     <div class="head center reveal">
-      <span class="eyebrow">Kenapa Pilih Kami</span>
-      <h2>Kenapa Sewa Dengan Md Wealth Resource?</h2>
+      <span class="eyebrow">Kenapa Kami</span>
+      <h2>Kenapa pilih Md Wealth Resource</h2>
     </div>
     <div class="why">
-      <div class="it reveal"><div class="ic"><svg class="i"><use href="#i-sparkle"/></svg></div><h3>Bersih &amp; Wangi</h3><p>Dicuci luar dalam sebelum diserahkan kepada korang.</p></div>
-      <div class="it reveal"><div class="ic"><svg class="i"><use href="#i-check"/></svg></div><h3>Tiada Caj Tersembunyi</h3><p>Harga yang dipersetujui di WhatsApp, itulah yang dibayar.</p></div>
-      <div class="it reveal"><div class="ic"><svg class="i"><use href="#i-truck"/></svg></div><h3>Hantar &amp; Ambil</h3><p>Ke rumah, pejabat atau hotel sekitar Selangor &amp; KL (T&amp;C).</p></div>
-      <div class="it reveal"><div class="ic"><svg class="i"><use href="#i-shield"/></svg></div><h3>Selamat &amp; Terjaga</h3><p>Diservis berkala, selesa untuk perjalanan jauh.</p></div>
+      <div class="it reveal"><div class="tile"><svg class="i"><use href="#i-sparkle"/></svg></div><h3>Bersih &amp; Kemas</h3><p>Kereta dicuci luar dan dalam sebelum diserahkan.</p></div>
+      <div class="it reveal"><div class="tile"><svg class="i"><use href="#i-check"/></svg></div><h3>Harga Telus</h3><p>Harga dipersetujui di WhatsApp. Tiada caj tersembunyi.</p></div>
+      <div class="it reveal"><div class="tile"><svg class="i"><use href="#i-chat"/></svg></div><h3>Tempahan Mudah</h3><p>Isi borang ringkas, terus berhubung dengan admin.</p></div>
+      <div class="it reveal"><div class="tile"><svg class="i"><use href="#i-shield"/></svg></div><h3>Terjaga Rapi</h3><p>Diselenggara berkala, selesa untuk perjalanan jauh.</p></div>
     </div>
   </div>
 </section>
 
-<section id="galeri">
+<section id="galeri" class="dark">
   <div class="wrap">
     <div class="head center reveal">
-      <span class="eyebrow">Galeri Pelanggan</span>
-      <h2>Pelanggan Puas Hati, Kami Pun Gembira</h2>
+      <span class="eyebrow">Pelanggan Kami</span>
+      <h2>Dipercayai pelanggan kami</h2>
     </div>
     <div class="gallery">
-      <figure class="rev"><img src="img/cust1.jpg" alt="Pelanggan bersama Perodua Bezza" loading="lazy"><figcaption class="cap"><div class="stars"><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg></div><p>Bezza untuk business trip sehari. Kereta bersih, jimat minyak.</p><small>Perodua Bezza · Sewa Harian</small></figcaption></figure>
-      <figure class="rev"><img src="img/cust2.jpg" alt="Pelanggan bersama Perodua Bezza" loading="lazy"><figcaption class="cap"><div class="stars"><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg></div><p>Proses tempahan senang, kereta smooth untuk outstation.</p><small>Perodua Bezza · Outstation</small></figcaption></figure>
-      <figure class="rev"><img src="img/hero.jpg" alt="Toyota Innova" loading="lazy"><figcaption class="cap"><div class="stars"><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg></div><p>Innova 8 tempat duduk, selesa untuk balik kampung satu keluarga.</p><small>Toyota Innova · Family Trip</small></figcaption></figure>
+      <figure class="rev reveal"><img src="img/cust1.jpg" alt="Pelanggan bersama Perodua Bezza" loading="lazy"><figcaption class="cap"><div class="stars"><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg></div><p>Bezza untuk perjalanan kerja sehari. Kereta bersih dan jimat minyak.</p><small>Perodua Bezza · Sewa Harian</small></figcaption></figure>
+      <figure class="rev reveal"><img src="img/cust2.jpg" alt="Pelanggan bersama Perodua Bezza" loading="lazy"><figcaption class="cap"><div class="stars"><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg></div><p>Tempahan mudah, kereta selesa untuk perjalanan luar.</p><small>Perodua Bezza · Outstation</small></figcaption></figure>
+      <figure class="rev reveal"><img src="img/hero.jpg" alt="Toyota Innova" loading="lazy"><figcaption class="cap"><div class="stars"><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg></div><p>Innova lapan tempat duduk, selesa untuk balik kampung sekeluarga.</p><small>Toyota Innova · Percutian Keluarga</small></figcaption></figure>
     </div>
   </div>
 </section>
 
-<section id="tempah">
+<section id="tempah" class="light">
   <div class="wrap">
     <div class="head center reveal">
       <span class="eyebrow">Borang Tempahan</span>
-      <h2>Tempah Kereta Dalam 1 Minit</h2>
-      <p>Isi borang di bawah. Butiran tempahan akan dihantar terus ke WhatsApp admin.</p>
+      <h2>Tempah dalam 1 minit</h2>
+      <p>Isi butiran di bawah. Tempahan anda akan dihantar terus ke WhatsApp admin.</p>
       <div class="steps"><span><b>1</b>Isi borang</span><span><b>2</b>Hantar ke WhatsApp</span><span><b>3</b>Admin sahkan</span></div>
     </div>
-    <form class="formcard" id="form" novalidate>
+    <form class="formcard reveal" id="form" novalidate>
       <div class="f"><label for="nama">Nama Penuh <em>*</em></label><input id="nama" name="nama" required placeholder="Cth: Ahmad bin Abu" autocomplete="name"></div>
       <div class="grid2">
         <div class="f"><label for="selCar">Kereta Pilihan <em>*</em></label><select name="kereta" id="selCar" required><option value="">Pilih kereta</option></select></div>
@@ -433,13 +487,13 @@
         <div class="f"><label for="otherCar">Model kereta yang dikehendaki <em>*</em></label><input id="otherCar" name="lain" placeholder="Cth: Perodua Myvi / Toyota Vellfire / Van"><p class="hint">Kami akan semak ketersediaan dan maklumkan melalui WhatsApp.</p></div>
       </div>
       <div class="f"><label for="lokasi">Lokasi Penghantaran / Ambil <em>*</em></label><input id="lokasi" name="lokasi" required placeholder="Cth: Seksyen 7 Shah Alam / KLIA 2"></div>
-      <div class="f"><label for="destinasi">Destinasi <em>*</em></label><input id="destinasi" name="destinasi" required placeholder="Cth: Sekitar KL / Balik Kelantan"></div>
+      <div class="f"><label for="destinasi">Destinasi <em>*</em></label><input id="destinasi" name="destinasi" required placeholder="Cth: Sekitar KL / Kota Bharu"></div>
       <div class="grid2">
         <div class="f"><label for="mula">Tarikh &amp; Masa Ambil <em>*</em></label><input type="datetime-local" id="mula" name="mula" required></div>
         <div class="f"><label for="pulang">Tarikh &amp; Masa Pulang <em>*</em></label><input type="datetime-local" id="pulang" name="pulang" required></div>
       </div>
-      <div class="f"><label for="nota">Catatan (pilihan)</label><textarea id="nota" name="nota" rows="2" placeholder="Cth: Perlukan baby seat"></textarea></div>
-      <button class="btn btn-wa btn-block" type="submit"><svg class="i" style="fill:#fff;stroke:none;width:22px;height:22px"><use href="#i-wa"/></svg>Hantar Tempahan ke WhatsApp</button>
+      <div class="f"><label for="nota">Catatan (pilihan)</label><textarea id="nota" name="nota" rows="2" placeholder="Cth: Perlukan kerusi bayi"></textarea></div>
+      <button class="btn btn-primary btn-block" type="submit"><svg class="i" style="fill:#fff;stroke:none;width:22px;height:22px"><use href="#i-wa"/></svg>Hantar Tempahan ke WhatsApp</button>
       <p class="safe"><svg class="i"><use href="#i-lock"/></svg>Tiada bayaran online diperlukan di website.</p>
     </form>
   </div>
@@ -451,19 +505,19 @@
     <div class="fgrid">
       <div>
         <a href="#" class="logo"><span class="mark">MW</span><span><span class="txt">Md<b>Wealth</b></span><small>RESOURCE</small></span></a>
-        <p>Servis sewa kereta yang selesa, berpatutan &amp; tanpa leceh di Selangor dan Kuala Lumpur. Harian, mingguan &amp; bulanan.</p>
+        <p>Servis sewa kereta di Selangor dan Kuala Lumpur. Sedan hingga Bas, untuk sewa harian, mingguan dan bulanan.</p>
       </div>
       <div>
         <h4>Pautan</h4>
-        <ul><li><a href="#kereta">Senarai Kereta</a></li><li><a href="#pakej">Pakej Sewa</a></li><li><a href="#kenapa">Kenapa Pilih Kami</a></li><li><a href="#galeri">Galeri Pelanggan</a></li><li><a href="#tempah">Borang Tempahan</a></li></ul>
+        <ul><li><a href="#kereta">Senarai Kereta</a></li><li><a href="#pakej">Pakej Sewa</a></li><li><a href="#kenapa">Kenapa Kami</a></li><li><a href="#galeri">Pelanggan</a></li><li><a href="#tempah">Borang Tempahan</a></li></ul>
       </div>
       <div>
         <h4>Hubungi Kami</h4>
         <ul>
           <li><svg class="i"><use href="#i-pin"/></svg>Shah Alam, Selangor 40100</li>
           <li><svg class="i"><use href="#i-phone"/></svg><a href="tel:+601128245301">011-2824 5301</a></li>
-          <li><svg class="i" style="fill:currentColor;stroke:none"><use href="#i-wa"/></svg><a class="wa-link" href="https://wa.me/601128245301?text=Salam%2C%20saya%20nak%20tanya%20pasal%20sewa%20kereta" target="_blank" rel="noopener">WhatsApp Admin</a></li>
-          <li><svg class="i"><use href="#i-clock"/></svg>Sentiasa buka (24/7)</li>
+          <li><svg class="i" style="fill:currentColor;stroke:none"><use href="#i-wa"/></svg><a class="wa-link" href="https://wa.me/601128245301?text=Salam%2C%20saya%20ingin%20bertanya%20tentang%20sewa%20kereta" target="_blank" rel="noopener">WhatsApp Admin</a></li>
+          <li><svg class="i"><use href="#i-clock"/></svg>24 Jam</li>
         </ul>
       </div>
     </div>
@@ -484,13 +538,13 @@ const CATS = [
   {k:'bas', n:'Bas'},
 ];
 const CARS = [
-  {n:'Perodua Bezza 1.3X (A)', img:'bezza', cat:'sedan', tag:'Sedan jimat minyak, but belakang luas', seat:5, bag:3, fuel:'Petrol', p:140},
-  {n:'Perodua Axia 1.0 (A)', img:'axia', cat:'hatchback', tag:'Kompak, senang parking & jimat', seat:5, bag:2, fuel:'Petrol', p:140},
-  {n:'Perodua Alza', img:'alza', cat:'mpv', tag:'MPV 7 tempat duduk untuk keluarga', seat:7, bag:3, fuel:'Petrol', p:null},
-  {n:'Toyota Innova 2.0G', img:'innova', cat:'mpv', tag:'8 tempat duduk, selesa untuk jarak jauh', seat:8, bag:4, fuel:'Petrol', p:250},
-  {n:'Kia Carnival', img:'carnival', cat:'mpv', tag:'MPV mewah, muat sampai 11 orang', seat:11, bag:5, fuel:'Diesel', p:380},
-  {n:'Toyota Alphard', img:'alphard', cat:'mpv', tag:'MPV premium untuk VIP & majlis', seat:7, bag:4, fuel:'Petrol', p:null},
-  {n:'Isuzu D-Max', img:'dmax', cat:'pickup', tag:'Pickup lasak untuk kerja & angkut barang', seat:5, bag:'Bak', fuel:'Diesel', p:350},
+  {n:'Perodua Bezza 1.3X (A)', img:'bezza', cat:'sedan', tag:'Sedan jimat minyak dengan but yang luas', seat:5, bag:3, fuel:'Petrol', p:140},
+  {n:'Perodua Axia 1.0 (A)', img:'axia', cat:'hatchback', tag:'Kompak, mudah diparkir dan jimat', seat:5, bag:2, fuel:'Petrol', p:140},
+  {n:'Perodua Alza', img:'alza', cat:'mpv', tag:'MPV tujuh tempat duduk untuk keluarga', seat:7, bag:3, fuel:'Petrol', p:null},
+  {n:'Toyota Innova 2.0G', img:'innova', cat:'mpv', tag:'Lapan tempat duduk, selesa untuk jarak jauh', seat:8, bag:4, fuel:'Petrol', p:250},
+  {n:'Kia Carnival', img:'carnival', cat:'mpv', tag:'MPV mewah untuk kumpulan besar', seat:11, bag:5, fuel:'Diesel', p:380},
+  {n:'Toyota Alphard', img:'alphard', cat:'mpv', tag:'MPV premium untuk tetamu VIP dan majlis', seat:7, bag:4, fuel:'Petrol', p:null},
+  {n:'Isuzu D-Max', img:'dmax', cat:'pickup', tag:'Pikap lasak untuk kerja dan muatan', seat:5, bag:'Bak', fuel:'Diesel', p:350},
 ];
 const catName = k => (CATS.find(c=>c.k===k)||{}).n || '';
 const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -499,7 +553,6 @@ const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',
 const $ = id => document.getElementById(id);
 const grid=$('cars'), sel=$('selCar'), q=$('q'), empty=$('empty'), result=$('result');
 let cat='all';
-$('statCars').textContent = CARS.length;
 
 // Category chips
 $('cats').innerHTML = [{k:'all',n:'Semua'},...CATS].map(c=>{
@@ -511,8 +564,8 @@ function render(){
   const term = norm(q.value);
   const list = CARS.filter(c => (cat==='all'||c.cat===cat) && (!term || norm(c.n+catName(c.cat)).includes(term)));
   $('searchBox').classList.toggle('has', !!q.value);
-  grid.innerHTML = list.map(c=>`
-    <article class="car">
+  grid.innerHTML = list.map((c,i)=>`
+    <article class="car" style="animation-delay:${i*50}ms">
       <div class="ph"><img src="img/${c.img}.jpg" alt="${c.n}" loading="lazy"><span class="cat">${catName(c.cat)}</span></div>
       <div class="body">
         <h3>${c.n}</h3>
@@ -523,7 +576,7 @@ function render(){
           <span><svg class="i"><use href="#i-fuel"/></svg>${c.fuel}</span>
         </div>
         <div class="foot">
-          <div class="price">${c.p?`<small>Kadar dari</small><b>RM${c.p}<sub>/hari</sub></b>`:`<small>Harga</small><b class="ask">Tanya admin</b>`}</div>
+          <div class="price">${c.p?`<small>Kadar dari</small><b>RM${c.p}<sub>/hari</sub></b>`:`<small>Harga</small><b class="ask">Hubungi admin</b>`}</div>
           <a href="#tempah" class="btn btn-primary" data-car="${c.n}">Tempah</a>
         </div>
       </div>
@@ -535,8 +588,8 @@ function render(){
   if(!list.length){
     const want = q.value.trim() || catName(cat);
     $('emptyMsg').innerHTML = q.value.trim()
-      ? `Belum ada "<b>${esc(want)}</b>"${where} dalam senarai kami. Hantar request dan kami akan cuba sediakan.`
-      : `Kategori <b>${esc(want)}</b> belum ada dalam senarai. Hantar request dan kami akan cuba sediakan.`;
+      ? `"<b>${esc(want)}</b>" belum ada${where} dalam senarai kami. Hantar permintaan dan kami akan semak untuk anda.`
+      : `Kategori <b>${esc(want)}</b> belum ada dalam senarai. Hantar permintaan dan kami akan semak untuk anda.`;
     $('requestBtn').dataset.want = want;
   }
 }
@@ -598,8 +651,14 @@ $('form').addEventListener('submit',e=>{
 
 render();
 $('yr').textContent=new Date().getFullYear();
-const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// Scroll reveal with gentle stagger for siblings
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>{
+  const sibs=[...el.parentElement.children].filter(c=>c.classList.contains('reveal'));
+  el.style.transitionDelay = Math.min(sibs.indexOf(el),4)*70+'ms';
+  io.observe(el);
+});
 </script>
 </body>
 </html>
