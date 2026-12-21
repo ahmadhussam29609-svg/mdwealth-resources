@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Md Wealth Car Rental | Sewa Kereta Selangor &amp; KL</title>
+<meta name="description" content="Sewa kereta selesa, bersih dan harga ngam di Shah Alam, Selangor & Kuala Lumpur. Harian, mingguan & bulanan. Tempah terus melalui WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-900:#062654; --blue-800:#0b3a75; --blue-600:#2265A2; --blue-500:#2265A2; --blue-300:#7FADE0; --blue-100:#EAF0F7; --blue-50:#f5f8fc;
+    --yellow:#7FADE0; --red:#2265A2; --green:#25d366;
+    --ink:#0f172a; --muted:#64748b; --line:#e5eaf3; --white:#fff;
+    --radius:18px; --shadow:0 10px 30px rgba(6,38,84,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3,.logo{font-family:Poppins,sans-serif;line-height:1.15}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* Promo bar */
+  .promo{background:linear-gradient(90deg,#062654,#2265A2);color:#fff;text-align:center;padding:12px 16px 14px}
+  .promo .tag{display:inline-flex;gap:6px;align-items:center;background:var(--yellow);color:#062654;font-weight:800;font-size:13px;padding:4px 12px;border-radius:8px;letter-spacing:.3px}
+  .promo p{font-size:14px;margin:6px 0 8px;font-weight:500}
+  .timer{display:inline-block;background:#fff;color:var(--ink);font-family:ui-monospace,Menlo,monospace;font-weight:700;letter-spacing:2px;padding:4px 14px;border-radius:6px}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:3px solid var(--yellow);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .logo{font-size:24px;font-weight:800;letter-spacing:-.5px}
+  .logo .a{color:var(--blue-900)} .logo .b{color:var(--blue-500)} .logo small{font-family:Manrope;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:2px;display:block;margin-top:-2px}
+  .menu{display:flex;gap:28px;font-weight:600;font-size:15px}
+  .menu a:hover{color:var(--blue-600)}
+  .burger{display:none;background:none;border:0;cursor:pointer;padding:6px}
+  .burger span{display:block;width:26px;height:3px;background:var(--blue-900);margin:5px 0;border-radius:2px}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#EAF0F7 0%,#fff 40%,var(--blue-100) 100%);padding:56px 0 64px}
+  .hero::after{content:"";position:absolute;right:-120px;top:0;width:55%;height:100%;background:linear-gradient(160deg,var(--blue-100),#d3e2f4);transform:skewX(-12deg);z-index:0}
+  .hero .grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:#EAF0F7;color:var(--red);font-weight:700;font-size:13px;padding:8px 16px;border-radius:999px}
+  .pill i{width:10px;height:10px;border-radius:50%;background:var(--red);animation:pulse 1.4s infinite}
+  @keyframes pulse{50%{opacity:.3}}
+  .hero h1{font-size:clamp(36px,5.2vw,58px);font-weight:800;margin:20px 0 18px;letter-spacing:-1px}
+  .hero h1 .hl{background:linear-gradient(90deg,var(--blue-800),var(--blue-500));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{font-size:18px;color:#334155;max-width:520px}
+  .hero p.lead b{color:var(--blue-800)}
+  .cta{display:flex;flex-direction:column;gap:14px;margin-top:28px;max-width:420px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:17px;padding:16px 24px;border-radius:999px;border:0;cursor:pointer;transition:transform .15s, box-shadow .15s;font-family:inherit}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-blue{background:var(--blue-800);color:#fff;box-shadow:0 8px 20px rgba(6,38,84,.3)}
+  .btn-yellow{background:var(--yellow);color:#062654;box-shadow:0 8px 20px rgba(127,173,224,.45)}
+  .btn-green{background:var(--green);color:#fff;box-shadow:0 8px 20px rgba(37,211,102,.35)}
+  .hero-img{position:relative}
+  .hero-img img{border-radius:24px;box-shadow:0 24px 60px rgba(6,38,84,.25);aspect-ratio:1/1;object-fit:cover;width:100%}
+  .float-card{position:absolute;left:-18px;bottom:28px;background:#fff;border-radius:14px;padding:12px 16px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow);font-size:13px}
+  .float-card .ic{width:38px;height:38px;border-radius:10px;background:var(--blue-100);display:grid;place-items:center;font-size:18px}
+  .float-card b{display:block;font-size:15px;color:var(--blue-900)}
+  .stats{display:flex;gap:28px;margin-top:32px;flex-wrap:wrap}
+  .stats div b{font-family:Poppins;font-size:24px;color:var(--blue-800);display:block}
+  .stats div span{font-size:13px;color:var(--muted)}
+
+  /* Sections */
+  section{padding:72px 0}
+  .head{text-align:center;max-width:640px;margin:0 auto 40px}
+  .eyebrow{display:inline-block;font-weight:800;font-size:13px;letter-spacing:1.5px;color:var(--blue-600);background:var(--blue-100);padding:6px 14px;border-radius:999px;margin-bottom:12px}
+  .head h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
+  .head p{color:var(--muted);margin-top:10px}
+
+  /* Fleet */
+  #kereta{background:var(--blue-50)}
+  .filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:32px}
+  .filters button{border:1.5px solid var(--line);background:#fff;padding:9px 18px;border-radius:999px;font:600 14px Manrope;cursor:pointer;color:var(--ink)}
+  .filters button.on{background:var(--blue-800);border-color:var(--blue-800);color:#fff}
+  .cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+  .car{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .2s}
+  .car:hover{transform:translateY(-4px)}
+  .car .ph{position:relative;background:#eef2f8}
+  .car .ph img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .ribbon{position:absolute;top:12px;left:0;background:var(--yellow);color:var(--ink);font-weight:800;font-size:12px;padding:5px 16px 5px 14px;clip-path:polygon(0 0,100% 0,92% 50%,100% 100%,0 100%)}
+  .off{position:absolute;top:12px;right:12px;background:#062654;color:#fff;font-weight:800;font-size:12px;padding:4px 10px;border-radius:8px}
+  .car .body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+  .badge{font-size:11px;font-weight:800;letter-spacing:.6px;color:var(--blue-800);display:flex;gap:6px;align-items:center}
+  .badge.hot{color:var(--red)}
+  .car h3{font-size:20px;margin:6px 0 12px}
+  .specs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--blue-50);border-radius:10px;padding:9px 4px;font-size:12.5px;color:var(--muted);text-align:center}
+  .specs span+span{border-left:1px solid var(--line)}
+  .price{margin:16px 0 14px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .price b{font-family:Poppins;font-size:26px;color:var(--blue-800)}
+  .price s{color:#94a3b8;font-size:14px}
+  .price small{color:var(--muted);font-size:13px}
+  .car .btn{margin-top:auto;font-size:15px;padding:13px;border-radius:12px}
+
+  /* Why */
+  .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .why .it{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .why .ic{width:52px;height:52px;border-radius:14px;background:var(--blue-100);display:grid;place-items:center;font-size:24px;margin-bottom:16px}
+  .why h3{font-size:18px;margin-bottom:6px}
+  .why p{color:var(--muted);font-size:14.5px}
+
+  /* Plans */
+  #pakej{background:linear-gradient(180deg,#fff,var(--blue-50))}
+  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+  .plan{background:#fff;border-radius:var(--radius);padding:30px 26px;box-shadow:var(--shadow);border-top:5px solid var(--blue-500);position:relative}
+  .plan.best{border-top-color:var(--yellow);background:var(--blue-900);color:#fff}
+  .plan.best p,.plan.best li{color:#cbd5e1}
+  .plan .tagb{position:absolute;top:-14px;right:20px;background:var(--yellow);color:var(--ink);font-size:12px;font-weight:800;padding:4px 12px;border-radius:999px}
+  .plan h3{font-size:22px}
+  .plan p{color:var(--muted);font-size:14.5px;margin:6px 0 16px}
+  .plan ul{list-style:none;display:grid;gap:8px;margin-bottom:22px;font-size:14.5px}
+  .plan li::before{content:"✓";color:var(--green);font-weight:800;margin-right:8px}
+  .plan .btn{font-size:15px;padding:13px}
+
+  /* Gallery */
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+  .rev{border-radius:var(--radius);overflow:hidden;position:relative;box-shadow:var(--shadow);background:#111}
+  .rev img{width:100%;aspect-ratio:1/1;object-fit:cover;opacity:.95}
+  .rev .cap{position:absolute;inset:auto 0 0 0;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff}
+  .stars{color:var(--yellow);letter-spacing:2px;font-size:16px}
+  .rev .cap p{font-size:14px;margin-top:4px}
+
+  /* Form */
+  #tempah{background:var(--blue-900);position:relative}
+  #tempah .head h2{color:#fff} #tempah .head p{color:#cbd5e1}
+  #tempah .eyebrow{background:rgba(127,173,224,.18);color:var(--yellow)}
+  .formcard{max-width:640px;margin:0 auto;background:#fff;border-radius:24px;padding:32px 28px;border-bottom:6px solid var(--yellow);box-shadow:0 30px 60px rgba(0,0,0,.3)}
+  .formcard .note{text-align:center;font-size:14px;color:var(--muted);margin-bottom:22px}
+  .formcard .note b{color:var(--blue-800)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .f{margin-bottom:16px}
+  .f label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+  .f label em{color:var(--red);font-style:normal}
+  .f input,.f select,.f textarea{width:100%;font:500 16px Manrope;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fafcff;color:var(--ink)}
+  .f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--blue-500);box-shadow:0 0 0 4px var(--blue-100)}
+  .safe{text-align:center;font-size:13px;color:var(--muted);margin-top:12px}
+
+  /* Footer */
+  footer{background:#041a3a;color:#cbd5e1;padding:56px 0 24px;border-top:4px solid var(--yellow)}
+  .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px}
+  footer .logo .a{color:#fff} footer .logo .b{color:#7FADE0} footer .logo small{color:#94a3b8}
+  footer h4{color:var(--yellow);font:700 14px Poppins;letter-spacing:1px;margin-bottom:14px}
+  footer ul{list-style:none;display:grid;gap:8px;font-size:14.5px}
+  footer a:hover{color:#fff}
+  .copy{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top:20px;font-size:13px;text-align:center;color:#94a3b8}
+
+  /* WA float */
+  .wa{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 10px 26px rgba(37,211,102,.5);animation:bob 2.4s ease-in-out infinite}
+  .wa svg{width:32px;height:32px;fill:#fff}
+  @keyframes bob{50%{transform:translateY(-5px)}}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s, transform .6s}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:860px){
+    .menu{display:none;position:absolute;top:73px;left:0;right:0;background:#fff;flex-direction:column;gap:0;border-bottom:3px solid var(--yellow)}
+    .menu.open{display:flex}
+    .menu a{padding:16px 20px;border-top:1px solid var(--line)}
+    .burger{display:block}
+    .hero .grid{grid-template-columns:1fr}
+    .hero::after{display:none}
+    .float-card{left:12px}
+    .fgrid{grid-template-columns:1fr}
+    .row2{grid-template-columns:1fr;gap:0}
+    section{padding:56px 0}
+  }
+</style>
+</head>
+<body>
+
+<div class="promo">
+  <span class="tag">🔥 PROMO HARI INI!</span>
+  <p>Jimat sampai RM200/hari. Lock harga promo sekarang sebelum tamat:</p>
+  <span class="timer" id="timer">00:00:00</span>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo"><span class="a">Md</span><span class="b">Wealth</span><small>CAR RENTAL</small></a>
+    <nav class="menu" id="menu">
+      <a href="#kereta">Senarai Kereta</a>
+      <a href="#pakej">Pakej Sewa</a>
+      <a href="#kenapa">Kenapa Kami</a>
+      <a href="#galeri">Galeri Pelanggan</a>
+      <a href="#tempah">Tempah</a>
+    </nav>
+    <button class="burger" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <span class="pill"><i></i>PROMO: DISKAUN SAMPAI RM200/HARI!</span>
+      <h1>Sewa Kereta <span class="hl">Selesa</span>, Harga Memang <span class="hl">Ngam!</span></h1>
+      <p class="lead">Tak nak pening dapat kereta aircond panas, bau kepam atau tunggu lama? Kitorang jamin <b>kereta bersih, wangi &amp; terjaga</b>. Ambil kunci, terus jalan! Servis sekitar <b>Selangor &amp; Kuala Lumpur</b>.</p>
+      <div class="cta">
+        <a href="#kereta" class="btn btn-blue">Pilih Kereta Korang</a>
+        <a href="#tempah" class="btn btn-yellow">Cek Harga &amp; Tempah →</a>
+      </div>
+      <div class="stats">
+        <div><b>12+</b><span>Model kereta</span></div>
+        <div><b>24/7</b><span>Sentiasa buka</span></div>
+        <div><b>Free</b><span>Delivery (T&amp;C)</span></div>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="img/hero.jpg" alt="Toyota Innova putih Md Wealth Car Rental">
+      <div class="float-card"><div class="ic">⚡</div><div><b>Tempah Pantas</b>Terus melalui WhatsApp</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="kereta">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">SENARAI KERETA</span>
+      <h2>Pilih Kereta Ikut Bajet &amp; Geng Korang</h2>
+      <p>Dari kereta kompak jimat minyak sampai MPV mewah untuk family besar.</p>
+    </div>
+    <div class="filters" id="filters">
+      <button class="on" data-f="all">Semua</button>
+      <button data-f="kompak">Kompak</button>
+      <button data-f="mpv">MPV / Family</button>
+      <button data-f="pickup">Pickup</button>
+      <button data-f="mewah">Mewah</button>
+    </div>
+    <div class="cars" id="cars"></div>
+  </div>
+</section>
+
+<section id="pakej">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">PAKEJ SEWA KENDERAAN</span>
+      <h2>Lagi Lama Sewa, Lagi Murah!</h2>
+      <p>Pilih tempoh yang sesuai: harian, mingguan atau bulanan.</p>
+    </div>
+    <div class="plans">
+      <div class="plan reveal">
+        <h3>Sewa Harian</h3>
+        <p>Untuk trip sehari, urusan kerja atau kereta masuk workshop.</p>
+        <ul><li>Mula dari RM140/hari</li><li>Ambil &amp; pulang ikut masa korang</li><li>Sesuai untuk business trip</li></ul>
+        <a class="btn btn-blue" href="#tempah" data-plan="Harian">Pilih Harian</a>
+      </div>
+      <div class="plan best reveal">
+        <span class="tagb">PALING BERBALOI</span>
+        <h3>Sewa Mingguan</h3>
+        <p>Balik kampung, cuti keluarga atau outstation panjang.</p>
+        <ul><li>Harga lebih rendah setiap hari</li><li>Free delivery (T&amp;C)</li><li>Sesuai untuk family trip</li></ul>
+        <a class="btn btn-yellow" href="#tempah" data-plan="Mingguan">Pilih Mingguan</a>
+      </div>
+      <div class="plan reveal">
+        <h3>Sewa Bulanan</h3>
+        <p>Kereta harian tanpa komitmen loan. Kos tetap setiap bulan.</p>
+        <ul><li>Harga paling jimat</li><li>Kereta terjaga &amp; diservis</li><li>Sesuai untuk kerja harian</li></ul>
+        <a class="btn btn-blue" href="#tempah" data-plan="Bulanan">Pilih Bulanan</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kenapa">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">KENAPA PILIH KAMI</span>
+      <h2>Kenapa Ramai Sewa Dengan Md Wealth?</h2>
+    </div>
+    <div class="why">
+      <div class="it reveal"><div class="ic">✨</div><h3>Kereta Wangi &amp; Berkilat</h3><p>Wajib cuci luar dalam sebelum serah. Buka pintu kereta je, terus bau wangi!</p></div>
+      <div class="it reveal"><div class="ic">💸</div><h3>Sifar (0) Caj Sembunyi</h3><p>Harga deal kat WhatsApp, itulah harga korang bayar. Takda pusing-pusing.</p></div>
+      <div class="it reveal"><div class="ic">🚚</div><h3>Free Delivery (T&amp;C)</h3><p>Kami hantar kereta ke rumah, office atau hotel sekitar Selangor &amp; KL.</p></div>
+      <div class="it reveal"><div class="ic">🛡️</div><h3>Selamat &amp; Dipercayai</h3><p>Kereta diservis berkala, selesa untuk perjalanan jauh dan kegunaan harian.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="galeri" style="background:var(--blue-50)">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">GALERI PELANGGAN</span>
+      <h2>Pelanggan Puas Hati, Kami Pun Happy</h2>
+    </div>
+    <div class="gallery">
+      <div class="rev reveal"><img src="img/cust1.jpg" alt="Pelanggan bersama Perodua Bezza"><div class="cap"><div class="stars">★★★★★</div><p>Bezza untuk business trip sehari. Kereta bersih, jimat minyak!</p></div></div>
+      <div class="rev reveal"><img src="img/cust2.jpg" alt="Pelanggan bersama Perodua Bezza"><div class="cap"><div class="stars">★★★★★</div><p>Proses tempahan senang, kereta smooth untuk outstation.</p></div></div>
+      <div class="rev reveal"><img src="img/hero.jpg" alt="Toyota Innova"><div class="cap"><div class="stars">★★★★★</div><p>Innova 8 seater, selesa untuk balik kampung satu family.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="tempah">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">BORANG TEMPAHAN</span>
+      <h2>Tempah Kereta Dalam 1 Minit</h2>
+      <p>Isi borang, sistem akan hantar detail terus ke WhatsApp kami.</p>
+    </div>
+    <form class="formcard" id="form">
+      <p class="note">Kereta cepat <b>full booked</b> masa cuti sekolah &amp; musim perayaan. Bertindak pantas, boss!</p>
+      <div class="f"><label>Nama Penuh <em>*</em></label><input name="nama" required placeholder="Cth: Ahmad bin Abu"></div>
+      <div class="row2">
+        <div class="f"><label>Kereta Pilihan <em>*</em></label><select name="kereta" id="selCar" required><option value="">— Pilih Kereta Idaman —</option></select></div>
+        <div class="f"><label>Pakej <em>*</em></label><select name="pakej" id="selPlan" required><option>Harian</option><option>Mingguan</option><option>Bulanan</option></select></div>
+      </div>
+      <div class="f"><label>Lokasi Penghantaran/Ambil <em>*</em></label><input name="lokasi" required placeholder="Cth: Seksyen 7 Shah Alam / KLIA 2"></div>
+      <div class="f"><label>Destinasi Nak Guna <em>*</em></label><input name="destinasi" required placeholder="Cth: Pusing KL / Balik Kelantan"></div>
+      <div class="row2">
+        <div class="f"><label>Tarikh Nak Guna <em>*</em></label><input type="datetime-local" name="mula" required></div>
+        <div class="f"><label>Tarikh Pulang <em>*</em></label><input type="datetime-local" name="pulang" required></div>
+      </div>
+      <div class="f"><label>Catatan (pilihan)</label><textarea name="nota" rows="2" placeholder="Cth: Perlukan baby seat"></textarea></div>
+      <button class="btn btn-green" style="width:100%" type="submit">
+        <svg width="22" height="22" viewBox="0 0 32 32" fill="#fff"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.3 1.1 1.2-4.2-.3-.4c-1-1.7-1.5-3.5-1.5-5.4C5.4 9.8 10.2 5.1 16 5.1s10.6 4.7 10.6 10.5S21.8 26.1 16 26.1zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+        Submit Ke WhatsApp Admin
+      </button>
+      <p class="safe">🔒 Data selamat. Tiada bayaran online diperlukan di website.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a href="#" class="logo"><span class="a">Md</span><span class="b">Wealth</span><small>CAR RENTAL</small></a>
+        <p style="margin-top:14px;font-size:14.5px;max-width:340px">Servis sewa kereta selesa, berpatutan &amp; tanpa leceh di Selangor dan Kuala Lumpur. Harian, mingguan &amp; bulanan.</p>
+      </div>
+      <div>
+        <h4>PAUTAN PANTAS</h4>
+        <ul><li><a href="#kereta">Senarai Kereta</a></li><li><a href="#pakej">Pakej Sewa</a></li><li><a href="#kenapa">Kenapa Pilih Kami</a></li><li><a href="#galeri">Galeri Pelanggan</a></li><li><a href="#tempah">Borang Tempahan</a></li></ul>
+      </div>
+      <div>
+        <h4>HUBUNGI KAMI</h4>
+        <ul>
+          <li>📍 Shah Alam, Selangor 40100</li>
+          <li>📞 <a href="tel:+601128245301">011-2824 5301</a></li>
+          <li>💬 <a href="https://wa.me/601128245301" target="_blank" rel="noopener">WhatsApp Admin</a></li>
+          <li>🕒 Sentiasa buka (24/7)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">© <span id="yr"></span> Md Wealth Car Rental. Hak cipta terpelihara.</div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/601128245301?text=Salam%2C%20saya%20nak%20tanya%20pasal%20sewa%20kereta" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.3 1.1 1.2-4.2-.3-.4c-1-1.7-1.5-3.5-1.5-5.4C5.4 9.8 10.2 5.1 16 5.1s10.6 4.7 10.6 10.5S21.8 26.1 16 26.1zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
+<script>
+const WA = '601128245301';
+const CARS = [
+  {n:'Perodua Axia 1.0 (A)', img:'axia', cat:'kompak', rib:'Jimat Minyak', badge:'HOT ITEM', hot:true, seat:5, bag:2, p:140, o:180},
+  {n:'Perodua Bezza 1.3X (A)', img:'bezza', cat:'kompak', rib:'Favourite', badge:'LAKU KERAS 🔥', hot:true, seat:5, bag:3, p:140, o:180},
+  {n:'Perodua Alza', img:'alza', cat:'mpv', rib:'Generasi Baru', badge:'FAMILY SUKA', seat:7, bag:3, p:null},
+  {n:'Toyota Innova 2.0G', img:'innova', cat:'mpv', rib:'8 Seater', badge:'PALING HOT 🔥', hot:true, seat:8, bag:4, p:250, o:450},
+  {n:'Isuzu D-Max', img:'dmax', cat:'pickup', rib:'Lasak', badge:'ADA KOSONG', seat:5, bag:'Bak', p:350, o:450},
+  {n:'Kia Carnival', img:'carnival', cat:'mewah', rib:'Luxury MPV', badge:'RARE ITEM', seat:11, bag:5, p:380, o:450, fuel:'Diesel'},
+  {n:'Toyota Alphard', img:'alphard', cat:'mewah', rib:'Elegance', badge:'VIP', seat:7, bag:4, p:null},
+];
+const icon = {seat:'👥', bag:'🧳', fuel:'⛽'};
+const grid = document.getElementById('cars'), sel = document.getElementById('selCar');
+function render(f){
+  grid.innerHTML = CARS.filter(c=>f==='all'||c.cat===f).map(c=>`
+    <article class="car">
+      <div class="ph"><img src="img/${c.img}.jpg" alt="${c.n}" loading="lazy"><span class="ribbon">${c.rib}</span>${c.o?`<span class="off">-RM${c.o-c.p}</span>`:''}</div>
+      <div class="body">
+        <span class="badge ${c.hot?'hot':''}">● ${c.badge}</span>
+        <h3>${c.n}</h3>
+        <div class="specs"><span>${icon.seat} ${c.seat}</span><span>${icon.bag} ${c.bag}</span><span>${icon.fuel} ${c.fuel||'Petrol'}</span></div>
+        <div class="price">${c.p?`<b>RM${c.p}</b><s>RM${c.o}</s><small>/hari</small>`:`<b style="font-size:20px">Tanya Harga</b><small>via WhatsApp</small>`}</div>
+        <a href="#tempah" class="btn btn-blue" data-car="${c.n}">Ambil Promo Ni</a>
+      </div>
+    </article>`).join('');
+}
+render('all');
+CARS.forEach(c=>sel.insertAdjacentHTML('beforeend',`<option>${c.n}</option>`));
+sel.insertAdjacentHTML('beforeend','<option>Lain-lain (Myvi, Starex, Staria, Vellfire, Van)</option>');
+
+document.getElementById('filters').addEventListener('click',e=>{
+  if(e.target.tagName!=='BUTTON')return;
+  document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('on',b===e.target));
+  render(e.target.dataset.f);
+});
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-car],[data-plan]'); if(!a)return;
+  if(a.dataset.car) sel.value=a.dataset.car;
+  if(a.dataset.plan) document.getElementById('selPlan').value=a.dataset.plan;
+  document.getElementById('menu').classList.remove('open');
+});
+document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));
+
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(e.target));
+  const fmt=s=>s?new Date(s).toLocaleString('ms-MY',{dateStyle:'medium',timeStyle:'short'}):'-';
+  const msg=`*TEMPAHAN KERETA - Md Wealth*\n\nNama: ${d.nama}\nKereta: ${d.kereta}\nPakej: ${d.pakej}\nLokasi Hantar/Ambil: ${d.lokasi}\nDestinasi: ${d.destinasi}\nTarikh Guna: ${fmt(d.mula)}\nTarikh Pulang: ${fmt(d.pulang)}${d.nota?`\nCatatan: ${d.nota}`:''}`;
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank');
+});
+
+// countdown to midnight
+function tick(){const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);let s=Math.floor((m-n)/1000);
+  const p=x=>String(x).padStart(2,'0');document.getElementById('timer').textContent=`${p(Math.floor(s/3600))}:${p(Math.floor(s%3600/60))}:${p(s%60)}`;}
+tick();setInterval(tick,1000);
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
