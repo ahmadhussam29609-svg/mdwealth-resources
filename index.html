@@ -272,6 +272,24 @@
   .other.show{display:block;animation:pop .3s var(--ease)}
   .other .f{margin:0}
   .other input{background:#fff}
+  /* Date errors + rental duration summary */
+  .ferr{display:none;align-items:flex-start;gap:7px;font-size:13px;line-height:1.45;color:#b4232c;margin-top:7px;font-weight:500}
+  .ferr::before{content:"!";flex:none;width:17px;height:17px;border-radius:50%;background:#b4232c;color:#fff;font:700 11px/17px var(--body);text-align:center;margin-top:1px}
+  .f.bad .ferr{display:flex}
+  .f.bad input{border-color:#d9534f;background:#fff7f6}
+  .f.bad input:focus{box-shadow:0 0 0 4px rgba(217,83,79,.18)}
+  .dur{display:none;position:relative;overflow:hidden;margin:-2px 0 18px;padding:16px;border-radius:var(--r-sm);color:var(--on-dark-2);background:radial-gradient(80% 120% at 100% 0%,rgba(127,173,224,.3),transparent 60%),linear-gradient(135deg,var(--blue),var(--navy));box-shadow:0 14px 28px -18px rgba(6,38,84,.7)}
+  .dur.show{display:block;animation:pop .3s var(--ease)}
+  .dur-top{display:flex;align-items:center;gap:12px}
+  .dur-ic{flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.12);color:#fff}
+  .dur-ic .i{width:21px;height:21px}
+  .dur-top p{font-size:15px;line-height:1.4;color:#fff}
+  .dur-top b{font:800 18px var(--head);color:#fff}
+  .dur-top span{color:var(--on-dark-3);font-size:14px;white-space:nowrap}
+  .dur-plan{display:inline-flex;align-items:center;gap:10px;margin-top:12px;padding:8px 14px;border-radius:var(--pill);background:rgba(255,255,255,.1);border:1px solid rgba(127,173,224,.35);font-size:14.5px;color:#fff}
+  .dur-plan .i{width:17px;height:17px;color:var(--gold-2)}
+  .dur-plan b{color:var(--gold-2)}
+  .dur-note{font-size:12.5px;color:var(--on-dark-3);margin-top:10px}
   .safe{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:var(--muted);margin-top:12px}
   .safe .i{width:15px;height:15px;color:var(--blue)}
 
@@ -650,19 +668,25 @@
     </div>
     <form class="formcard m-card" id="form" novalidate>
       <div class="f"><label for="nama">Nama Penuh <em>*</em></label><input id="nama" name="nama" required placeholder="Cth: Ahmad bin Abu" autocomplete="name"></div>
-      <div class="grid2">
-        <div class="f"><label for="selCar">Kereta Pilihan <em>*</em></label><select name="kereta" id="selCar" required><option value="">Pilih kereta</option></select></div>
-        <div class="f"><label for="selPlan">Pakej <em>*</em></label><select name="pakej" id="selPlan" required><option>Harian</option><option>Mingguan</option><option>Bulanan</option></select></div>
-      </div>
+      <div class="f"><label for="selCar">Kereta Pilihan <em>*</em></label><select name="kereta" id="selCar" required><option value="">Pilih kereta</option></select></div>
       <div class="other" id="otherBox">
         <div class="f"><label for="otherCar">Model kereta yang dikehendaki <em>*</em></label><input id="otherCar" name="lain" placeholder="Cth: Perodua Myvi / Toyota Vellfire / Van"><p class="hint">Kami akan semak ketersediaan dan maklumkan melalui WhatsApp.</p></div>
       </div>
       <div class="f"><label for="lokasi">Lokasi Penghantaran / Ambil <em>*</em></label><input id="lokasi" name="lokasi" required placeholder="Cth: Seksyen 7 Shah Alam / KLIA 2"></div>
       <div class="f"><label for="destinasi">Destinasi <em>*</em></label><input id="destinasi" name="destinasi" required placeholder="Cth: Sekitar KL / Kota Bharu"></div>
       <div class="grid2">
-        <div class="f"><label for="mula">Tarikh &amp; Masa Ambil <em>*</em></label><input type="datetime-local" id="mula" name="mula" required></div>
-        <div class="f"><label for="pulang">Tarikh &amp; Masa Pulang <em>*</em></label><input type="datetime-local" id="pulang" name="pulang" required></div>
+        <div class="f" id="fMula"><label for="mula">Tarikh &amp; Masa Ambil <em>*</em></label><input type="datetime-local" id="mula" name="mula" required aria-describedby="mulaErr"><p class="ferr" id="mulaErr" role="alert"></p></div>
+        <div class="f" id="fPulang"><label for="pulang">Tarikh &amp; Masa Pulang <em>*</em></label><input type="datetime-local" id="pulang" name="pulang" required aria-describedby="pulangErr"><p class="ferr" id="pulangErr" role="alert"></p></div>
       </div>
+      <div class="dur" id="durBox" aria-live="polite">
+        <div class="dur-top">
+          <span class="dur-ic"><svg class="i"><use href="#i-cal"/></svg></span>
+          <p>Tempoh sewa: <b id="durMain">-</b> <span id="durSub"></span></p>
+        </div>
+        <div class="dur-plan"><span id="durDays">-</span><svg class="i"><use href="#i-arrow"/></svg><span>Pakej <b id="durPlan">-</b></span></div>
+        <p class="dur-note" id="durNote"></p>
+      </div>
+      <div class="f"><label for="selPlan">Pakej <em>*</em></label><select name="pakej" id="selPlan" required><option>Harian</option><option>Mingguan</option><option>Bulanan</option></select><p class="hint" id="planHint">Isi tarikh ambil dan pulang dahulu. Pakej yang sesuai akan dipilih secara automatik.</p></div>
       <div class="f"><label for="nota">Catatan (pilihan)</label><textarea id="nota" name="nota" rows="2" placeholder="Cth: Perlukan kerusi bayi"></textarea></div>
       <button class="btn btn-primary btn-block" type="submit"><svg class="i" style="fill:#fff;stroke:none;width:22px;height:22px"><use href="#i-wa"/></svg>Hantar Tempahan ke WhatsApp</button>
       <p class="safe"><svg class="i"><use href="#i-lock"/></svg>Tiada bayaran online diperlukan di website.</p>
@@ -851,7 +875,7 @@ document.addEventListener('click',e=>{
   const see=e.target.closest('[data-see]'); if(see){ openSheet(+see.dataset.see); return; }
   const a=e.target.closest('[data-car],[data-plan],[data-cat],[data-close]'); if(!a) return;
   if(a.dataset.car) setCar(a.dataset.car);
-  if(a.dataset.plan) $('selPlan').value=a.dataset.plan;
+  if(a.dataset.plan){ $('selPlan').value=a.dataset.plan; if(dur) updateDuration(); }
   if(a.dataset.cat){ q.value=''; setCat(a.dataset.cat); }
   if(a.hasAttribute('data-close')) closeSheet();
 });
@@ -863,18 +887,76 @@ menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.class
 const header=$('top');
 addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>8),{passive:true});
 
+// Rental duration (24-hour blocks, extra hours round up to one more day) + plan suggestion
+const mula=$('mula'), pulang=$('pulang'), selPlan=$('selPlan');
+const pad=n=>String(n).padStart(2,'0');
+const localStr=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const planFor=days=>days>=30?'Bulanan':days>=7?'Mingguan':'Harian';
+function rentalSpan(a,b){
+  const mins=Math.round((b-a)/60000), full=Math.floor(mins/1440), rem=mins%1440;
+  const h=Math.floor(rem/60), m=rem%60;
+  const extra=[full?`${full} hari`:'', h?`${h} jam`:'', m?`${m} minit`:''].filter(Boolean).join(' ');
+  return {days: full+(rem>0?1:0), exact: rem>0 ? extra : ''};
+}
+let lastSuggest='', dur=null;
+function setErr(input,msg){
+  input.closest('.f').classList.toggle('bad',!!msg);
+  $(input.id+'Err').textContent=msg||'';
+  input.setAttribute('aria-invalid',msg?'true':'false');
+}
+// Returns true when both dates are valid. `strict` also flags empty fields (used on submit).
+function checkDates(strict){
+  const now=new Date(); now.setSeconds(0,0);
+  mula.min=localStr(now);
+  if(mula.value) pulang.min=mula.value;
+  const a=mula.value?new Date(mula.value):null, b=pulang.value?new Date(pulang.value):null;
+  let okA=true, okB=true;
+  if(!a){ okA=false; setErr(mula, strict?'Sila pilih tarikh dan masa ambil.':''); }
+  else if(a<now){ okA=false; setErr(mula,'Tarikh ambil tidak boleh tarikh yang dah lepas. Sila pilih tarikh dan masa akan datang.'); }
+  else setErr(mula,'');
+  if(!b){ okB=false; setErr(pulang, strict?'Sila pilih tarikh dan masa pulang.':''); }
+  else if(a && b<=a){ okB=false; setErr(pulang,'Tarikh pulang mesti selepas tarikh ambil. Sila semak semula tarikh atau masa pulang.'); }
+  else setErr(pulang,'');
+  return okA && okB;
+}
+function updateDuration(){
+  const ok=checkDates(false);
+  const box=$('durBox');
+  if(!ok){ box.classList.remove('show'); dur=null; $('planHint').hidden=false; return; }
+  dur=rentalSpan(new Date(mula.value), new Date(pulang.value));
+  const days=`${dur.days} hari`, plan=planFor(dur.days);
+  if(plan!==lastSuggest){ selPlan.value=plan; lastSuggest=plan; } // re-suggest only when the suggestion itself changes
+  $('durMain').textContent=days;
+  $('durSub').textContent=dur.exact?`(${dur.exact})`:'';
+  $('durDays').textContent=days;
+  $('durPlan').textContent=plan;
+  $('durNote').textContent = selPlan.value===plan
+    ? 'Pakej dipilih secara automatik ikut tempoh sewa. Anda masih boleh tukar di bawah.'
+    : `Anda memilih Pakej ${selPlan.value}. Admin akan sahkan kadar yang sesuai.`;
+  $('planHint').hidden=true;
+  if(!box.classList.contains('show')) box.classList.add('show');
+}
+['input','change'].forEach(ev=>{ mula.addEventListener(ev,updateDuration); pulang.addEventListener(ev,updateDuration); });
+selPlan.addEventListener('change',()=>{ if(dur) updateDuration(); });
+mula.addEventListener('focus',()=>{ const now=new Date(); now.setSeconds(0,0); mula.min=localStr(now); });
+mula.min=localStr(new Date());
+
 // Submit to WhatsApp
 $('form').addEventListener('submit',e=>{
   e.preventDefault();
   const f=e.target;
-  if(!f.checkValidity()){ f.reportValidity(); return; }
-  const d=Object.fromEntries(new FormData(f));
-  if(d.pulang && d.mula && new Date(d.pulang) <= new Date(d.mula)){
-    $('pulang').setCustomValidity('Tarikh pulang mesti selepas tarikh ambil'); f.reportValidity(); $('pulang').setCustomValidity(''); return;
+  const datesOk=checkDates(true);
+  // Other required fields first (native bubbles), then our friendly date messages
+  for(const el of f.querySelectorAll('[required]')){
+    if(el===mula||el===pulang) continue;
+    if(!el.checkValidity()){ el.reportValidity(); return; }
   }
+  if(!datesOk){ (mula.closest('.f').classList.contains('bad')?mula:pulang).focus(); return; }
+  updateDuration();
+  const d=Object.fromEntries(new FormData(f));
   const fmt=s=>s?new Date(s).toLocaleString('ms-MY',{dateStyle:'medium',timeStyle:'short'}):'-';
   const kereta = d.kereta===OTHER ? `Lain-lain: ${d.lain.trim()}` : d.kereta;
-  const msg=`*TEMPAHAN KERETA - Md Wealth Resource*\n\nNama: ${d.nama}\nKereta: ${kereta}\nPakej: ${d.pakej}\nLokasi Hantar/Ambil: ${d.lokasi}\nDestinasi: ${d.destinasi}\nTarikh Ambil: ${fmt(d.mula)}\nTarikh Pulang: ${fmt(d.pulang)}${d.nota?`\nCatatan: ${d.nota}`:''}`;
+  const msg=`*TEMPAHAN KERETA - Md Wealth Resource*\n\nNama: ${d.nama}\nKereta: ${kereta}\nLokasi Hantar/Ambil: ${d.lokasi}\nDestinasi: ${d.destinasi}\nTarikh Ambil: ${fmt(d.mula)}\nTarikh Pulang: ${fmt(d.pulang)}\nTempoh Sewa: ${dur.days} hari${dur.exact?` (${dur.exact})`:''}\nPakej: ${d.pakej}${d.nota?`\nCatatan: ${d.nota}`:''}`;
   window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank');
 });
 
