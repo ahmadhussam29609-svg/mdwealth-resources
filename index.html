@@ -327,6 +327,20 @@
   @keyframes fade{from{opacity:0}}
   @keyframes up{from{transform:translateY(100%)}}
 
+
+  /* Motion layer (js/anim.js): Lenis, GSAP headings, Motion cards */
+  html.lenis,html.lenis body{height:auto}
+  .lenis.lenis-smooth{scroll-behavior:auto!important}
+  .lenis.lenis-stopped{overflow:clip}
+  .lenis [data-lenis-prevent]{overscroll-behavior:contain}
+  html.anim main :is(h1,h2):not(.split){visibility:hidden}
+  .split .w{display:inline-block;will-change:transform,opacity}
+  .hero h1.split > .w{background:none;color:inherit;-webkit-background-clip:border-box;background-clip:border-box} /* keep plain words white, not gradient */
+  html.anim .m-card:not(.m-in){opacity:0}
+  html.anim .car.m-card{animation:none}
+  html.anim .m-hover{transition-property:border-color,background-color}
+  html.anim .m-hover:hover{transform:none}
+
   /* Scroll reveal */
   .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
   .reveal.in{opacity:1;transform:none}
@@ -383,6 +397,15 @@
     .fcols{grid-template-columns:repeat(3,1fr)}
   }
 </style>
+<script>
+  /* Entrance animations are prepared only when the visitor allows motion */
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');
+</script>
+<script src="js/vendor/lenis.min.js" defer></script>
+<script src="js/vendor/gsap.min.js" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/vendor/motion.min.js" defer></script>
+<script src="js/anim.js" defer></script>
 </head>
 <body>
 
@@ -433,7 +456,7 @@
   <div class="wrap grid">
     <div>
       <span class="eyebrow reveal"><span class="bars"><i></i><i></i><i></i></span>Sewa Kereta · Selangor &amp; KL</span>
-      <h1 class="reveal">Kereta bersih.<span>Tempahan pantas.</span></h1>
+      <h1>Kereta bersih.<span>Tempahan pantas.</span></h1>
       <p class="lead reveal">Dari sedan hingga bas, untuk sehari atau sebulan. Pilih kereta, isi borang, dan kami uruskan selebihnya terus di WhatsApp.</p>
       <div class="cta reveal">
         <a href="#kereta" class="btn btn-primary"><svg class="i"><use href="#i-car"/></svg>Lihat Kereta</a>
@@ -450,7 +473,7 @@
 <!-- FEATURE STRIP -->
 <section class="features" aria-label="Kelebihan kami">
   <div class="wrap">
-    <div class="fstrip reveal">
+    <div class="fstrip m-card">
       <div class="feat"><span class="ic"><svg class="i"><use href="#i-sparkle"/></svg></span><div><b>Bersih &amp; Terjaga</b><br><span>Kereta kemas setiap kali</span></div></div>
       <div class="feat"><span class="ic"><svg class="i"><use href="#i-chat"/></svg></span><div><b>Tempahan Pantas</b><br><span>Isi borang dalam seminit</span></div></div>
       <div class="feat"><span class="ic"><svg class="i"><use href="#i-tag"/></svg></span><div><b>Harga Berpatutan</b><br><span>Lagi lama, lagi jimat</span></div></div>
@@ -462,24 +485,24 @@
 <!-- HIGHLIGHTS -->
 <section class="mist" style="padding-top:64px">
   <div class="wrap">
-    <div class="head reveal">
-      <span class="eyebrow"><span class="bars"><i></i><i></i><i></i></span>Kenapa Mudah Dengan Kami</span>
+    <div class="head">
+      <span class="eyebrow reveal"><span class="bars"><i></i><i></i><i></i></span>Kenapa Mudah Dengan Kami</span>
       <h2>Satu tempat untuk setiap perjalanan</h2>
     </div>
     <div class="hl-grid">
-      <article class="hl hl-range reveal">
+      <article class="hl hl-range m-card m-hover">
         <span class="ic"><svg class="i"><use href="#i-car"/></svg></span>
         <h3>Sedan hingga Bas</h3>
         <p>Solo, keluarga atau rombongan besar. Ada kenderaan yang sesuai untuk anda.</p>
         <div class="range">Sedan<i></i>Bas</div>
         <div class="chips" id="hlChips"></div>
       </article>
-      <article class="hl hl-24 reveal">
+      <article class="hl hl-24 m-card m-hover">
         <span class="ic"><svg class="i"><use href="#i-clock"/></svg></span>
         <div class="big"><b>24</b><span>Jam</span></div>
         <p>Perlukan kereta awal pagi atau lewat malam? Hubungi kami bila-bila masa.</p>
       </article>
-      <article class="hl hl-period reveal">
+      <article class="hl hl-period m-card m-hover">
         <span class="ic"><svg class="i"><use href="#i-cal"/></svg></span>
         <h3>Sewa ikut masa anda</h3>
         <div class="periods">
@@ -496,10 +519,10 @@
 <section id="kereta">
   <div class="wrap">
     <div class="fleet-top">
-      <div class="head reveal">
-        <span class="eyebrow"><span class="bars"><i></i><i></i><i></i></span>Koleksi Kereta</span>
+      <div class="head">
+        <span class="eyebrow reveal"><span class="bars"><i></i><i></i><i></i></span>Koleksi Kereta</span>
         <h2>Pilih kereta anda</h2>
-        <p>Cari ikut nama atau tapis ikut kategori. Tekan <b>Lihat</b> untuk butiran penuh.</p>
+        <p class="reveal">Cari ikut nama atau tapis ikut kategori. Tekan <b>Lihat</b> untuk butiran penuh.</p>
       </div>
       <div class="search" id="searchBox">
         <svg class="i"><use href="#i-search"/></svg>
@@ -525,16 +548,16 @@
 <!-- HOW TO BOOK -->
 <section id="cara" class="dark how">
   <div class="wrap">
-    <div class="head center reveal">
-      <span class="eyebrow"><span class="bars"><i></i><i></i><i></i></span>Cara Tempah</span>
+    <div class="head center">
+      <span class="eyebrow reveal"><span class="bars"><i></i><i></i><i></i></span>Cara Tempah</span>
       <h2>Empat langkah, terus jalan</h2>
-      <p>Tiada aplikasi, tiada bayaran online. Semuanya diuruskan bersama admin kami.</p>
+      <p class="reveal">Tiada aplikasi, tiada bayaran online. Semuanya diuruskan bersama admin kami.</p>
     </div>
     <div class="steps">
-      <div class="step reveal"><span class="num"><svg class="i"><use href="#i-car"/></svg><em>1</em></span><div><h3>Pilih Kereta</h3><p>Lihat koleksi dan pilih kereta yang sesuai dengan perjalanan anda.</p></div></div>
-      <div class="step reveal"><span class="num"><svg class="i"><use href="#i-form"/></svg><em>2</em></span><div><h3>Isi Borang</h3><p>Masukkan tarikh, lokasi ambil dan destinasi. Hanya satu minit.</p></div></div>
-      <div class="step reveal"><span class="num"><svg class="i"><use href="#i-chat"/></svg><em>3</em></span><div><h3>Sahkan di WhatsApp</h3><p>Butiran terus sampai kepada admin untuk disemak dan disahkan.</p></div></div>
-      <div class="step reveal"><span class="num"><svg class="i"><use href="#i-key"/></svg><em>4</em></span><div><h3>Ambil Kunci</h3><p>Kereta sedia. Perjalanan anda bermula.</p></div></div>
+      <div class="step m-card"><span class="num"><svg class="i"><use href="#i-car"/></svg><em>1</em></span><div><h3>Pilih Kereta</h3><p>Lihat koleksi dan pilih kereta yang sesuai dengan perjalanan anda.</p></div></div>
+      <div class="step m-card"><span class="num"><svg class="i"><use href="#i-form"/></svg><em>2</em></span><div><h3>Isi Borang</h3><p>Masukkan tarikh, lokasi ambil dan destinasi. Hanya satu minit.</p></div></div>
+      <div class="step m-card"><span class="num"><svg class="i"><use href="#i-chat"/></svg><em>3</em></span><div><h3>Sahkan di WhatsApp</h3><p>Butiran terus sampai kepada admin untuk disemak dan disahkan.</p></div></div>
+      <div class="step m-card"><span class="num"><svg class="i"><use href="#i-key"/></svg><em>4</em></span><div><h3>Ambil Kunci</h3><p>Kereta sedia. Perjalanan anda bermula.</p></div></div>
     </div>
     <div class="cta-row reveal"><a href="#tempah" class="btn btn-white">Mula Tempah<svg class="i i-go"><use href="#i-arrow"/></svg></a></div>
   </div>
@@ -543,26 +566,26 @@
 <!-- PLANS -->
 <section id="pakej" class="mist">
   <div class="wrap">
-    <div class="head center reveal">
-      <span class="eyebrow"><span class="bars"><i></i><i></i><i></i></span>Pakej Sewa</span>
+    <div class="head center">
+      <span class="eyebrow reveal"><span class="bars"><i></i><i></i><i></i></span>Pakej Sewa</span>
       <h2>Lagi lama sewa, lagi jimat</h2>
-      <p>Pilih tempoh yang sesuai. Kadar penuh akan disahkan oleh admin melalui WhatsApp.</p>
+      <p class="reveal">Pilih tempoh yang sesuai. Kadar penuh akan disahkan oleh admin melalui WhatsApp.</p>
     </div>
     <div class="plans">
-      <div class="plan reveal">
+      <div class="plan m-card m-hover">
         <div class="top"><span class="ic"><svg class="i"><use href="#i-clock"/></svg></span><div><h3>Harian</h3><span class="dur">Sewa ikut hari</span></div></div>
         <p>Sesuai untuk urusan kerja atau ketika kereta anda di bengkel.</p>
         <ul><li><svg class="i"><use href="#i-tick"/></svg>Kadar dari RM140 sehari</li><li><svg class="i"><use href="#i-tick"/></svg>Masa ambil &amp; pulang fleksibel</li><li><svg class="i"><use href="#i-tick"/></svg>Sesuai untuk perjalanan kerja</li></ul>
         <a class="btn btn-line btn-block" href="#tempah" data-plan="Harian">Pilih Harian</a>
       </div>
-      <div class="plan pop reveal">
+      <div class="plan pop m-card m-hover">
         <span class="ribbon">Paling Popular</span>
         <div class="top"><span class="ic"><svg class="i"><use href="#i-cal"/></svg></span><div><h3>Mingguan</h3><span class="dur">Sewa ikut minggu</span></div></div>
         <p>Untuk balik kampung, cuti keluarga atau tugasan luar.</p>
         <ul><li><svg class="i"><use href="#i-tick"/></svg>Lebih jimat berbanding harian</li><li><svg class="i"><use href="#i-tick"/></svg>Selesa untuk perjalanan jauh</li><li><svg class="i"><use href="#i-tick"/></svg>Pilihan MPV untuk keluarga</li></ul>
         <a class="btn btn-white btn-block" href="#tempah" data-plan="Mingguan">Pilih Mingguan</a>
       </div>
-      <div class="plan reveal">
+      <div class="plan m-card m-hover">
         <div class="top"><span class="ic"><svg class="i"><use href="#i-road"/></svg></span><div><h3>Bulanan</h3><span class="dur">Sewa ikut bulan</span></div></div>
         <p>Kereta untuk kegunaan harian tanpa komitmen pinjaman.</p>
         <ul><li><svg class="i"><use href="#i-tick"/></svg>Kadar paling jimat</li><li><svg class="i"><use href="#i-tick"/></svg>Kos tetap setiap bulan</li><li><svg class="i"><use href="#i-tick"/></svg>Sesuai untuk ulang-alik kerja</li></ul>
@@ -575,7 +598,7 @@
 <!-- WHY -->
 <section id="kenapa">
   <div class="wrap">
-    <div class="why-card reveal">
+    <div class="why-card m-card">
       <div class="why-photo"><img src="img/innova-rear.jpg" alt="Toyota Innova putih" width="581" height="727" loading="lazy"></div>
       <div>
         <span class="eyebrow" style="color:var(--gold-2)"><span class="bars"><i></i><i></i><i></i></span>Kenapa Pilih Kami</span>
@@ -596,14 +619,14 @@
 <!-- GALLERY -->
 <section id="galeri" class="dark">
   <div class="wrap">
-    <div class="head center reveal">
-      <span class="eyebrow"><span class="bars"><i></i><i></i><i></i></span>Galeri</span>
+    <div class="head center">
+      <span class="eyebrow reveal"><span class="bars"><i></i><i></i><i></i></span>Galeri</span>
       <h2>Bersama pelanggan kami</h2>
     </div>
     <div class="gallery">
-      <figure class="shot reveal"><img src="img/cust1.jpg" alt="Pelanggan bersama Perodua Bezza" width="703" height="868" loading="lazy"><figcaption><svg class="i"><use href="#i-car"/></svg><div>Perodua Bezza<small>Perjalanan kerja sehari</small></div></figcaption></figure>
-      <figure class="shot reveal"><img src="img/cust2.jpg" alt="Pelanggan bersama Perodua Bezza" width="649" height="802" loading="lazy"><figcaption><svg class="i"><use href="#i-car"/></svg><div>Perodua Bezza<small>Sewa harian</small></div></figcaption></figure>
-      <figure class="shot reveal"><img src="img/innova.jpg" alt="Toyota Innova" width="720" height="720" loading="lazy"><figcaption><svg class="i"><use href="#i-car"/></svg><div>Toyota Innova<small>Pilihan keluarga, 8 tempat duduk</small></div></figcaption></figure>
+      <figure class="shot m-card m-hover"><img src="img/cust1.jpg" alt="Pelanggan bersama Perodua Bezza" width="703" height="868" loading="lazy"><figcaption><svg class="i"><use href="#i-car"/></svg><div>Perodua Bezza<small>Perjalanan kerja sehari</small></div></figcaption></figure>
+      <figure class="shot m-card m-hover"><img src="img/cust2.jpg" alt="Pelanggan bersama Perodua Bezza" width="649" height="802" loading="lazy"><figcaption><svg class="i"><use href="#i-car"/></svg><div>Perodua Bezza<small>Sewa harian</small></div></figcaption></figure>
+      <figure class="shot m-card m-hover"><img src="img/innova.jpg" alt="Toyota Innova" width="720" height="720" loading="lazy"><figcaption><svg class="i"><use href="#i-car"/></svg><div>Toyota Innova<small>Pilihan keluarga, 8 tempat duduk</small></div></figcaption></figure>
     </div>
   </div>
 </section>
@@ -611,12 +634,12 @@
 <!-- BOOKING -->
 <section id="tempah" class="mist">
   <div class="wrap">
-    <div class="head center reveal">
-      <span class="eyebrow"><span class="bars"><i></i><i></i><i></i></span>Borang Tempahan</span>
+    <div class="head center">
+      <span class="eyebrow reveal"><span class="bars"><i></i><i></i><i></i></span>Borang Tempahan</span>
       <h2>Tempah dalam satu minit</h2>
-      <p>Isi butiran di bawah. Butiran anda akan dihantar ke WhatsApp admin untuk pengesahan.</p>
+      <p class="reveal">Isi butiran di bawah. Butiran anda akan dihantar ke WhatsApp admin untuk pengesahan.</p>
     </div>
-    <form class="formcard reveal" id="form" novalidate>
+    <form class="formcard m-card" id="form" novalidate>
       <div class="f"><label for="nama">Nama Penuh <em>*</em></label><input id="nama" name="nama" required placeholder="Cth: Ahmad bin Abu" autocomplete="name"></div>
       <div class="grid2">
         <div class="f"><label for="selCar">Kereta Pilihan <em>*</em></label><select name="kereta" id="selCar" required><option value="">Pilih kereta</option></select></div>
@@ -641,7 +664,7 @@
 <!-- CTA BANNER -->
 <section class="cta-band" aria-label="Mula tempahan">
   <div class="wrap">
-    <div class="banner reveal">
+    <div class="banner m-card">
       <div>
         <h2>Dah jumpa kereta yang sesuai?</h2>
         <p>Isi borang tempahan dengan kereta, tarikh dan lokasi anda. Admin kami akan semak dan sahkan tempahan anda.</p>
@@ -687,7 +710,7 @@
 </footer>
 
 <!-- Car detail sheet -->
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+<div class="sheet" id="sheet" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <div class="scrim" data-close></div>
   <div class="panel">
     <div class="grab"></div>
@@ -740,13 +763,15 @@ function setCat(k){
   render();
 }
 
+let firstRender = true; // first batch of cards is handed to the Motion entrance in js/anim.js
 function render(){
+  const mc = firstRender && document.documentElement.classList.contains('anim') ? ' m-card m-hover' : ''; firstRender = false;
   const term = norm(q.value);
   const list = CARS.filter(c => (cat==='all'||c.cat===cat) && (!term || norm(c.n+catOf(c.cat).n).includes(term)));
   $('searchBox').classList.toggle('has', !!q.value);
   grid.innerHTML = list.map((c,i)=>{
     const k=catOf(c.cat);
-    return `<article class="car" style="animation-delay:${i*50}ms">
+    return `<article class="car${mc}" style="animation-delay:${i*50}ms">
       <span class="badge" style="--c:${k.c};--fc:${k.fc}">${k.n}</span>
       <div class="stage"><img src="img/${c.img}.jpg" alt="${c.n}" width="${c.w}" height="${c.h}" style="max-width:${c.w}px" loading="lazy"></div>
       <h3>${c.n}</h3>
@@ -774,7 +799,7 @@ $('resetBtn').addEventListener('click',()=>{q.value='';setCat('all')});
 $('requestBtn').addEventListener('click',()=>{
   setCar(OTHER);
   $('otherCar').value = $('requestBtn').dataset.want || '';
-  $('tempah').scrollIntoView({behavior:'smooth'});
+  window.mdwScrollTo ? mdwScrollTo($('tempah')) : $('tempah').scrollIntoView({behavior:'smooth'});
   setTimeout(()=>$('nama').focus({preventScroll:true}),600);
 });
 
@@ -807,10 +832,10 @@ function openSheet(i){
     <div class="pr"><span>${c.p?'Kadar dari':'Harga'}</span>${c.p?`<b>RM${c.p}<small style="font:500 14px var(--body);color:var(--muted)"> / hari</small></b>`:`<b class="ask">Hubungi admin</b>`}</div>
     <a href="#tempah" class="btn btn-primary btn-block" data-car="${c.n}" data-close>Tempah Kereta Ini<svg class="i i-go"><use href="#i-arrow"/></svg></a>`;
   lastFocus=document.activeElement;
-  sheet.classList.add('open'); document.body.classList.add('lock');
+  sheet.classList.add('open'); document.body.classList.add('lock'); if(window.mdwLenis) mdwLenis.stop();
   sheet.querySelector('.close').focus();
 }
-function closeSheet(){ sheet.classList.remove('open'); document.body.classList.remove('lock'); if(lastFocus) lastFocus.focus({preventScroll:true}); }
+function closeSheet(){ sheet.classList.remove('open'); document.body.classList.remove('lock'); if(window.mdwLenis) mdwLenis.start(); if(lastFocus) lastFocus.focus({preventScroll:true}); }
 document.addEventListener('keydown',e=>{ if(e.key==='Escape' && sheet.classList.contains('open')) closeSheet(); });
 
 document.addEventListener('click',e=>{
