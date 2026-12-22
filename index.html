@@ -954,9 +954,40 @@ $('form').addEventListener('submit',e=>{
   if(!datesOk){ (mula.closest('.f').classList.contains('bad')?mula:pulang).focus(); return; }
   updateDuration();
   const d=Object.fromEntries(new FormData(f));
-  const fmt=s=>s?new Date(s).toLocaleString('ms-MY',{dateStyle:'medium',timeStyle:'short'}):'-';
-  const kereta = d.kereta===OTHER ? `Lain-lain: ${d.lain.trim()}` : d.kereta;
-  const msg=`*TEMPAHAN KERETA - Md Wealth Resource*\n\nNama: ${d.nama}\nKereta: ${kereta}\nLokasi Hantar/Ambil: ${d.lokasi}\nDestinasi: ${d.destinasi}\nTarikh Ambil: ${fmt(d.mula)}\nTarikh Pulang: ${fmt(d.pulang)}\nTempoh Sewa: ${dur.days} hari${dur.exact?` (${dur.exact})`:''}\nPakej: ${d.pakej}${d.nota?`\nCatatan: ${d.nota}`:''}`;
+  // WhatsApp message: sections with emoji headers, *bold* and _italic_ (WhatsApp formatting)
+  const HARI=['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'];
+  const BULAN=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
+  const fmt=v=>{ const t=new Date(v), h=t.getHours();
+    return `${HARI[t.getDay()]}, ${t.getDate()} ${BULAN[t.getMonth()]} ${t.getFullYear()} \u00B7 ${h%12||12}:${pad(t.getMinutes())} ${h<12?'PG':'PTG'}`; };
+  const clean=v=>(v||'').trim();
+  const LINE='\u2501'.repeat(14);
+  const model = d.kereta===OTHER ? `${clean(d.lain)} _(tiada dalam senarai)_` : d.kereta;
+  const nota = clean(d.nota);
+  const msg=[
+    '*TEMPAHAN KERETA*',
+    'Md Wealth Resource',
+    LINE,
+    '',
+    '\u{1F464} *Pelanggan*',
+    `Nama: ${clean(d.nama)}`,
+    '',
+    '\u{1F697} *Kereta*',
+    `Model: ${model}`,
+    `Pakej: ${d.pakej}`,
+    '',
+    '\u{1F4C5} *Tarikh Sewa*',
+    `Ambil: ${fmt(d.mula)}`,
+    `Pulang: ${fmt(d.pulang)}`,
+    `Tempoh: ${dur.days} hari${dur.exact?` _(${dur.exact})_`:''}`,
+    '',
+    '\u{1F4CD} *Lokasi*',
+    `Hantar/Ambil: ${clean(d.lokasi)}`,
+    `Destinasi: ${clean(d.destinasi)}`,
+    ...(nota ? ['', '\u{1F4DD} *Catatan*', nota] : []),
+    '',
+    LINE,
+    'Mohon sahkan ketersediaan kereta dan harga. Terima kasih.'
+  ].join('\n');
   window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank');
 });
 
