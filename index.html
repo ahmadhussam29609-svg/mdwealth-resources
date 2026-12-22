@@ -363,13 +363,19 @@
     .menu{display:flex;gap:30px;align-items:center}
     .burger{display:none}
     .nav{height:76px}
-    .brand img{height:46px}
+    .brand img{height:54px}
     html{scroll-padding-top:86px}
-    section{padding:100px 0}
-    .hero{padding:64px 0 150px}
-    .hero .grid{grid-template-columns:1.05fr .95fr;gap:64px}
-    .hero-photo{max-width:540px;margin-left:auto}
-    .features{margin-top:-96px}
+    section{padding:96px 0}
+    /* Hero fits one laptop screen: sizes follow both width and height (vh) */
+    .hero{padding:clamp(24px,5vh,56px) 0 clamp(112px,15vh,140px)}
+    .hero .grid{grid-template-columns:1fr 1fr;gap:clamp(32px,4vw,56px)}
+    .hero .eyebrow{margin-bottom:clamp(10px,2vh,16px)}
+    .hero h1{font-size:clamp(34px,min(3.9vw,7.4vh),58px);white-space:nowrap}
+    .hero .lead{margin-top:clamp(12px,2.2vh,18px);font-size:clamp(15.5px,1.25vw,17px);max-width:520px}
+    .cta{margin-top:clamp(18px,3.4vh,28px)}
+    .hero-photo{width:min(100%,560px,calc((100vh - 76px - 150px) * 4 / 3));min-width:300px;justify-self:end}
+    .hero-photo img{aspect-ratio:4/3;object-position:50% 62%}
+    .features{margin-top:-84px}
     .fstrip{grid-template-columns:repeat(4,1fr)}
     .feat{flex-direction:row;align-items:center;padding:24px 22px}
     .feat:nth-child(odd){border-right:0}.feat:nth-child(-n+2){border-bottom:0}
@@ -381,6 +387,9 @@
     .cats{flex-wrap:wrap;overflow:visible;margin:0 0 6px;padding:2px 0 14px}
     .cars{grid-template-columns:repeat(4,1fr);gap:22px}
     .car{padding:12px 12px 14px}
+    .stage{aspect-ratio:1/1} /* same photo area on every card so names, prices and buttons line up */
+    .head p{max-width:620px}
+    .why-card h2,.banner h2{font-size:40px}
     .car h3{font-size:17px}
     .steps{grid-template-columns:repeat(4,1fr);gap:22px}
     .step{flex-direction:column;padding:0;text-align:left}
