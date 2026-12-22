@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Md Wealth Resource | Sewa Kereta Shah Alam, Selangor &amp; KL</title>
-<meta name="description" content="Md Wealth Resource: sewa kereta di Shah Alam, Selangor & Kuala Lumpur. Kereta bersih, tempahan pantas, sedan hingga bas. Sewa harian, mingguan & bulanan terus melalui WhatsApp.">
+<meta name="description" content="Md Wealth Resource: sewa kereta di Shah Alam, Selangor & Kuala Lumpur. Kereta bersih, tempahan pantas, sedan hingga bas. Sewa harian, mingguan & bulanan, tempah melalui borang online.">
 <meta name="theme-color" content="#062654">
 <meta property="og:title" content="Md Wealth Resource | Sewa Kereta Selangor & KL">
-<meta property="og:description" content="Kereta bersih, tempahan pantas. Sewa harian, mingguan & bulanan terus melalui WhatsApp.">
+<meta property="og:description" content="Kereta bersih, tempahan pantas. Sewa harian, mingguan & bulanan, tempah melalui borang online.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="img/hero.jpg">
 <link rel="icon" type="image/svg+xml" href="img/brand/favicon.svg">
@@ -105,8 +105,8 @@
   .hero-photo .tag{position:absolute;left:18px;bottom:18px;display:flex;align-items:center;gap:10px;background:rgba(6,38,84,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(127,173,224,.3);color:#fff;border-radius:14px;padding:10px 14px;font-size:13.5px}
   .hero-photo .tag b{display:block;font:700 15px var(--head)}
   .hero-photo .tag span{color:var(--on-dark-3);font-size:12.5px}
-  .hero-photo .tag .dot{width:10px;height:10px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.2);animation:pulse 2s infinite}
-  @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(74,222,128,0)}}
+  .hero-photo .tag .tic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(192,156,83,.18);color:var(--gold-2);flex:none}
+  .hero-photo .tag .tic .i{width:19px;height:19px}
 
   /* ---------- Feature strip (white, overlaps hero) ---------- */
   .features{margin-top:-84px;position:relative;z-index:2;padding:0}
@@ -442,7 +442,7 @@
     </div>
     <div class="hero-photo reveal">
       <img src="img/hero.jpg" alt="Toyota Innova putih Md Wealth Resource" width="1080" height="1050" fetchpriority="high">
-      <div class="tag"><i class="dot" aria-hidden="true"></i><div><b>Sedia 24 jam</b><span>Shah Alam · Selangor · KL</span></div></div>
+      <div class="tag"><span class="tic" aria-hidden="true"><svg class="i"><use href="#i-car"/></svg></span><div><b>Toyota Innova 2.0G</b><span>MPV · 8 tempat duduk</span></div></div>
     </div>
   </div>
 </section>
@@ -452,7 +452,7 @@
   <div class="wrap">
     <div class="fstrip reveal">
       <div class="feat"><span class="ic"><svg class="i"><use href="#i-sparkle"/></svg></span><div><b>Bersih &amp; Terjaga</b><br><span>Kereta kemas setiap kali</span></div></div>
-      <div class="feat"><span class="ic"><svg class="i"><use href="#i-chat"/></svg></span><div><b>Tempahan Pantas</b><br><span>Terus melalui WhatsApp</span></div></div>
+      <div class="feat"><span class="ic"><svg class="i"><use href="#i-chat"/></svg></span><div><b>Tempahan Pantas</b><br><span>Isi borang dalam seminit</span></div></div>
       <div class="feat"><span class="ic"><svg class="i"><use href="#i-tag"/></svg></span><div><b>Harga Berpatutan</b><br><span>Lagi lama, lagi jimat</span></div></div>
       <div class="feat"><span class="ic"><svg class="i"><use href="#i-smile"/></svg></span><div><b>Layanan Mesra</b><br><span>Mudah dihubungi</span></div></div>
     </div>
@@ -614,7 +614,7 @@
     <div class="head center reveal">
       <span class="eyebrow"><span class="bars"><i></i><i></i><i></i></span>Borang Tempahan</span>
       <h2>Tempah dalam satu minit</h2>
-      <p>Isi butiran di bawah. Tempahan anda terus dihantar ke WhatsApp admin untuk pengesahan.</p>
+      <p>Isi butiran di bawah. Butiran anda akan dihantar ke WhatsApp admin untuk pengesahan.</p>
     </div>
     <form class="formcard reveal" id="form" novalidate>
       <div class="f"><label for="nama">Nama Penuh <em>*</em></label><input id="nama" name="nama" required placeholder="Cth: Ahmad bin Abu" autocomplete="name"></div>
@@ -639,15 +639,15 @@
 </section>
 
 <!-- CTA BANNER -->
-<section class="cta-band" aria-label="Hubungi kami">
+<section class="cta-band" aria-label="Mula tempahan">
   <div class="wrap">
     <div class="banner reveal">
       <div>
-        <h2>Ada soalan sebelum menempah?</h2>
-        <p>Admin kami sedia membantu 24 jam. Tanya tentang kereta, kadar atau tarikh yang anda perlukan.</p>
+        <h2>Dah jumpa kereta yang sesuai?</h2>
+        <p>Isi borang tempahan dengan kereta, tarikh dan lokasi anda. Admin kami akan semak dan sahkan tempahan anda.</p>
       </div>
       <div class="acts">
-        <a class="btn btn-white" href="https://wa.me/601128245301?text=Salam%2C%20saya%20ingin%20bertanya%20tentang%20sewa%20kereta" target="_blank" rel="noopener"><svg class="i" style="fill:currentColor;stroke:none"><use href="#i-wa"/></svg>WhatsApp Admin</a>
+        <a class="btn btn-white" href="#tempah"><svg class="i"><use href="#i-form"/></svg>Isi Borang Tempahan</a>
         <a class="btn btn-ghost" href="tel:+601128245301"><svg class="i"><use href="#i-phone"/></svg>011-2824 5301</a>
       </div>
     </div>
@@ -676,7 +676,7 @@
           <ul>
             <li><svg class="i"><use href="#i-pin"/></svg>Shah Alam, Selangor 40100</li>
             <li><svg class="i"><use href="#i-phone"/></svg><a href="tel:+601128245301">011-2824 5301</a></li>
-            <li><svg class="i" style="fill:currentColor;stroke:none"><use href="#i-wa"/></svg><a class="wa-link" href="https://wa.me/601128245301?text=Salam%2C%20saya%20ingin%20bertanya%20tentang%20sewa%20kereta" target="_blank" rel="noopener">WhatsApp Admin</a></li>
+            <li><svg class="i"><use href="#i-form"/></svg><a class="wa-link" href="#tempah">Borang Tempahan</a></li>
             <li><svg class="i"><use href="#i-clock"/></svg>Sedia 24 jam</li>
           </ul>
         </div>
