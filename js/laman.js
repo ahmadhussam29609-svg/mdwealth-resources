@@ -2,97 +2,111 @@
 const WA = '601128245301';
 const OTHER = '__lain';
 
-/* JENIS KENDERAAN
- * Tambah atau ubah model dalam "model". rm: harga sehari, atau null jika "tanya admin".
- * s: saiz gambar dalam hero (1 = penuh). */
+/* JENIS KERETA: [nama, nama fail dalam img/kereta, keterangan ringkas]
+ * Kereta pertama setiap jenis dipaparkan besar. bg/word/tone: warna bilik pameran. */
 const JENIS = [
-  {k:'sedan', n:'Sedan', seat:'5 orang', s:.86, bg:'#c9dcf1', d:'Selesa dan jimat minyak, dengan but luas untuk beg perjalanan.',
-    model:[{n:'Perodua Bezza 1.3X (A)', seat:5, fuel:'Petrol', rm:140}]},
-  {k:'hatchback', n:'Hatchback', seat:'5 orang', s:.84, bg:'#e9eff6', d:'Kompak, mudah diparkir dan sesuai untuk bandar.',
-    model:[{n:'Perodua Axia 1.0 (A)', seat:5, fuel:'Petrol', rm:140}]},
-  {k:'suv', n:'SUV', seat:'5 hingga 7 orang', s:.9, bg:'#ead9b2', d:'Kedudukan tinggi dan ruang lega untuk perjalanan jauh.', model:[]},
-  {k:'mpv', n:'MPV', seat:'7 hingga 11 orang', s:.96, bg:'#062654', fg:'#fff', wide:1, d:'Satu keluarga dalam satu kenderaan, termasuk pilihan mewah untuk tetamu.',
-    model:[{n:'Perodua Alza', seat:7, fuel:'Petrol', rm:null},{n:'Toyota Innova 2.0G', seat:8, fuel:'Petrol', rm:250},
-           {n:'Kia Carnival', seat:11, fuel:'Diesel', rm:380},{n:'Toyota Alphard', seat:7, fuel:'Petrol', rm:null}]},
-  {k:'pickup', n:'4x4', seat:'5 orang', s:.95, bg:'#c9dcf1', d:'Lasak untuk tapak kerja, muatan dan jalan luar bandar.',
-    model:[{n:'Isuzu D-Max', seat:5, fuel:'Diesel', rm:350}]},
-  {k:'van', n:'Van', seat:'Untuk kumpulan', s:.96, bg:'#2265A2', fg:'#fff', wide:1, d1:1, d:'Bawa kumpulan dan barang bersama dalam satu perjalanan.', model:[]},
-  {k:'bas', n:'Bas', seat:'Untuk rombongan besar', s:1, bg:'#a9c8ea', wide:1, d:'Rombongan sekolah, syarikat, majlis atau lawatan.', model:[]},
+  {k:'sedan', n:'Sedan', bg:'#174f86', word:'#2f6ea9', tone:'dark', cars:[
+    ['Honda City','city','5 orang'],['Toyota Vios','vios','5 orang'],['Perodua Bezza','bezza','5 orang'],['Proton Saga','saga','5 orang'],['Proton Persona','persona','5 orang']]},
+  {k:'hatchback', n:'Hatchback', bg:'#e0bf73', word:'#ecd59d', tone:'light', cars:[
+    ['Perodua Myvi','myvi','5 orang'],['Perodua Axia','axia','5 orang'],['Proton Iriz','iriz','5 orang'],['Toyota Yaris','yaris','5 orang'],['Honda Jazz','jazz','5 orang']]},
+  {k:'suv', n:'SUV', bg:'#a9c8ea', word:'#c8dcf2', tone:'light', cars:[
+    ['Proton X50','x50','5 orang'],['Perodua Ativa','ativa','5 orang'],['Proton X70','x70','5 orang'],['Honda HR-V','hrv','5 orang'],['Toyota Corolla Cross','cross','5 orang']]},
+  {k:'mpv', n:'MPV', bg:'#062654', word:'#17407a', tone:'dark', cars:[
+    ['Toyota Alphard','alphard','7 orang'],['Perodua Alza','alza','7 orang'],['Toyota Innova','innova','8 orang'],['Toyota Vellfire','vellfire','7 orang'],['Kia Carnival','carnival','11 orang']]},
+  {k:'pickup', n:'4x4', bg:'#d5dde6', word:'#eaeff4', tone:'light', cars:[
+    ['Toyota Hilux','hilux','5 orang'],['Ford Ranger','ranger','5 orang'],['Isuzu D-Max','dmax','5 orang'],['Mitsubishi Triton','triton','5 orang'],['Nissan Navara','navara','5 orang']]},
+  {k:'van', n:'Van', bg:'#2265A2', word:'#3f82bf', tone:'dark', cars:[
+    ['Toyota Hiace','hiace','Van penumpang'],['Nissan Urvan','urvan','Van penumpang'],['Hyundai Staria','staria','Van keluarga'],['Hyundai Starex','starex','Van keluarga'],['Ford Transit','transit','Van penumpang']]},
+  {k:'bas', n:'Bas', bg:'#C09C53', word:'#d4b678', tone:'light', cars:[
+    ['Scania','scania','Bas persiaran'],['Volvo','volvo','Bas persiaran'],['Mercedes-Benz Tourismo','tourismo','Bas persiaran'],['Toyota Coaster','coaster','Bas mini'],['Mitsubishi Rosa','rosa','Bas mini']]},
 ];
 
 const $ = id => document.getElementById(id);
 const byKey = k => JENIS.find(j => j.k === k);
+const src = f => `img/kereta/${f}.webp`;
 const anyOf = j => `${j.n} (mana-mana model)`;
-const RATIO = {sedan:580,hatchback:589,suv:638,mpv:622,pickup:620,van:690,bas:635};
 const still = matchMedia('(prefers-reduced-motion: reduce)');
-function priceOf(j){
-  const p = j.model.map(m => m.rm).filter(Boolean);
-  return p.length ? `Dari RM${Math.min(...p)} sehari` : 'Tanya harga';
-}
 const arrow = '<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>';
+const lower = j => /^(SUV|MPV|4x4)$/.test(j.n) ? j.n : j.n.toLowerCase();
 
-/* ---- Hero: pilih jenis, kenderaan bertukar ---- */
-const stage = $('stage'), stageImg = $('stageImg');
-let current = 'mpv', swap = 0;
-$('rail').innerHTML = JENIS.map(j => `<button type="button" data-k="${j.k}" aria-pressed="${j.k===current}"><img src="img/jenis/${j.k}-s.webp" alt="" width="560" height="${Math.round(RATIO[j.k]*560/1200)}">${j.n}</button>`).join('');
-function info(j){
-  $('infoName').textContent = j.n; $('infoSeat').textContent = j.seat; $('infoPrice').textContent = priceOf(j);
-  $('heroBook').textContent = `Tempah ${j.n}`; $('heroBook').dataset.car = anyOf(j);
+/* ---- Bilik pameran ---- */
+const show = $('show'), word = $('word').firstElementChild, carImg = $('car').firstElementChild, pauseBtn = $('pause');
+let at = 0, turn = 0, timer = 0, playing = !still.matches;
+$('pick').innerHTML = JENIS.map((j, i) => `<button type="button" data-i="${i}">${j.n}</button>`).join('');
+function fitWord(){ // perkataan memenuhi lebar atau tinggi, yang mana kecil dahulu
+  word.style.fontSize = '100px';
+  const box = {width: $('word').clientWidth, height: $('word').clientHeight}, w = word.offsetWidth;
+  const size = Math.min(box.width/w*100, box.height/.74);
+  word.style.fontSize = size + 'px';
+  $('word').style.transform = `scaleY(${Math.min(1.55, Math.max(1, box.height*.95/(size*.74)))})`; // tinggikan huruf pada skrin sempit
 }
-function show(k){
-  if(k === current) return;
-  current = k;
-  const j = byKey(k), id = ++swap;
-  document.querySelectorAll('#rail button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
-  info(j);
-  const next = new Image(); next.src = `img/jenis/${k}.webp`;
-  const wait = still.matches ? 0 : 170;
-  stage.classList.add('out');
-  Promise.all([next.decode().catch(() => {}), new Promise(r => setTimeout(r, wait))]).then(() => {
-    if(id !== swap) return; // pilihan lebih baharu sudah dibuat
-    stageImg.src = next.src; stageImg.alt = j.n; stageImg.height = RATIO[k];
-    stage.style.setProperty('--s', j.s);
-    stage.classList.remove('out'); stage.classList.add('in');
-    void stage.offsetWidth;
-    stage.classList.remove('in');
+function paint(i){
+  const j = JENIS[i]; at = i;
+  show.dataset.tone = j.tone;
+  ['bg','word'].forEach(p => show.style.setProperty('--'+p, j[p]));
+  show.style.setProperty('--fg', j.tone === 'dark' ? '#fff' : '#062654');
+  document.querySelector('meta[name=theme-color]').content = j.bg;
+  $('heroBook').textContent = `Tempah ${lower(j)}`;
+  const list = $('pick');
+  [...list.children].forEach((b, n) => b.setAttribute('aria-pressed', n === i));
+  const b = list.children[i];
+  list.scrollTo({left: b.offsetLeft - list.offsetLeft - (list.clientWidth - b.offsetWidth)/2, behavior: still.matches ? 'auto' : 'smooth'});
+}
+function go(i){
+  if(i === at) return;
+  const id = ++turn, j = JENIS[i], next = new Image();
+  next.src = src(j.cars[0][1]);
+  paint(i);
+  show.classList.add('out');
+  Promise.all([next.decode().catch(() => {}), new Promise(r => setTimeout(r, still.matches ? 0 : 270))]).then(() => {
+    if(id !== turn) return;
+    word.textContent = j.n.toUpperCase(); carImg.src = next.src; fitWord();
+    show.classList.remove('out'); show.classList.add('in');
+    void show.offsetWidth;
+    show.classList.remove('in');
   });
 }
-$('rail').addEventListener('click', e => { const b = e.target.closest('button'); if(b) show(b.dataset.k); });
-info(byKey(current));
-const rail = $('rail'), on = rail.querySelector('[aria-pressed=true]');
-rail.scrollLeft = on.offsetLeft - (rail.clientWidth - on.offsetWidth)/2;
-
-/* ---- Jubin jenis kenderaan ---- */
-$('tiles').innerHTML = JENIS.map(j => `<button type="button" class="tile${j.wide?' wide':''}${j.d1?' m1':''}" data-open="${j.k}" style="--bg:${j.bg};--fg:${j.fg||'#062654'}">
-  <span><span class="nm">${j.n}</span><span class="se">${j.seat}</span></span>
-  <img src="img/jenis/${j.k}${j.wide?'':'-s'}.webp" alt="" width="1200" height="${RATIO[j.k]}" loading="lazy">
-  <span class="pr">${priceOf(j)}${arrow}</span></button>`).join('');
-
-const sheet = $('sheet');
-function openSheet(k){
-  const j = byKey(k);
-  $('sheetBody').innerHTML = `<div class="pic" style="--bg:${j.bg}"><img src="img/jenis/${k}.webp" alt="" width="1200" height="${RATIO[k]}"></div>
-    <div class="sb"><h3 id="sheetTitle">${j.n}</h3><p>${j.d}</p>
-    ${j.model.length ? `<ul class="models">${j.model.map(m => `<li><button type="button" data-car="${m.n}"><b>${m.n}</b><small>${m.seat} orang, ${m.fuel.toLowerCase()}</small><em>${m.rm?`RM${m.rm} sehari`:'Tanya harga'}</em></button></li>`).join('')}</ul>
-      <p class="hint">Tekan model untuk tempah. Model lain boleh diminta melalui borang.</p>`
-      : `<p>Beritahu tarikh dan bilangan penumpang. Admin akan cadangkan model yang ada serta harganya.</p>`}
-    <button type="button" class="btn btn-navy btn-block" data-car="${anyOf(j)}">Tempah ${j.n}</button></div>`;
-  sheet.showModal(); sheet.scrollTop = 0;
+function setPlaying(on){
+  playing = on; clearInterval(timer);
+  if(on) timer = setInterval(() => { if(!document.hidden && scrollY < innerHeight*.6) go((at+1) % JENIS.length); }, 4800);
+  pauseBtn.setAttribute('aria-pressed', !on);
+  pauseBtn.setAttribute('aria-label', on ? 'Jeda paparan automatik' : 'Main paparan automatik');
+  pauseBtn.querySelector('use').setAttribute('href', on ? '#i-pause' : '#i-play');
 }
-$('tiles').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if(b) openSheet(b.dataset.open); });
-$('sheetClose').addEventListener('click', () => sheet.close());
-sheet.addEventListener('click', e => {
-  if(e.target === sheet){ sheet.close(); return; }
-  const b = e.target.closest('[data-car]');
-  if(b){ setCar(b.dataset.car); sheet.close(); $('tempah').scrollIntoView(); $('selCar').focus({preventScroll:true}); }
+$('pick').addEventListener('click', e => { const b = e.target.closest('button'); if(b){ setPlaying(false); go(+b.dataset.i); openTab(JENIS[+b.dataset.i].k); } });
+pauseBtn.addEventListener('click', () => setPlaying(!playing));
+$('heroBook').addEventListener('click', () => { setPlaying(false); setCar(anyOf(JENIS[at])); });
+paint(0); fitWord(); setPlaying(playing);
+document.fonts.ready.then(fitWord);
+addEventListener('resize', fitWord);
+
+/* ---- Senarai kereta ---- */
+const tabs = $('tabs'), cars = $('cars');
+tabs.innerHTML = JENIS.map(j => `<button type="button" role="tab" id="tab-${j.k}" data-k="${j.k}" aria-controls="cars">${j.n}</button>`).join('');
+function openTab(k){
+  const j = byKey(k);
+  [...tabs.children].forEach(b => { const on = b.dataset.k === k; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+  const t = $('tab-'+k); tabs.scrollTo({left: t.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - t.offsetWidth)/2, behavior: still.matches ? 'auto' : 'smooth'});
+  cars.setAttribute('aria-labelledby', 'tab-'+k);
+  cars.innerHTML = j.cars.map(([n, f, s], i) => `<button type="button" class="card${i ? '' : ' big'}" data-car="${n}" style="--n:${i};--bg:${j.bg};--fg:${j.tone === 'dark' ? '#fff' : '#062654'}">
+    <b>${n}</b><small>${s}</small><span class="im"><img src="${src(f)}" alt="" loading="lazy"></span><span class="go">Tempah${arrow}</span></button>`).join('');
+}
+tabs.addEventListener('click', e => { const b = e.target.closest('button'); if(b) openTab(b.dataset.k); });
+tabs.addEventListener('keydown', e => {
+  const d = {ArrowRight:1, ArrowLeft:-1}[e.key]; if(!d) return;
+  const n = (JENIS.findIndex(j => j.k === e.target.dataset.k) + d + JENIS.length) % JENIS.length;
+  openTab(JENIS[n].k); tabs.children[n].focus();
 });
+const toForm = v => { setCar(v); $('tempah').scrollIntoView(); (v === OTHER ? $('otherCar') : sel).focus({preventScroll:true}); };
+cars.addEventListener('click', e => { const b = e.target.closest('[data-car]'); if(b) toForm(b.dataset.car); });
+$('askOther').addEventListener('click', () => toForm(OTHER));
+openTab('sedan');
 
 /* ---- Borang ---- */
 const sel = $('selCar'), mula = $('mula'), pulang = $('pulang'), plan = $('selPlan'), hint = $('planHint');
-sel.insertAdjacentHTML('beforeend', JENIS.map(j => `<optgroup label="${j.n}"><option>${anyOf(j)}</option>${j.model.map(m => `<option>${m.n}</option>`).join('')}</optgroup>`).join('') + `<optgroup label="Lain-lain"><option value="${OTHER}">Model lain</option></optgroup>`);
-function setCar(v){ sel.value = v; $('otherBox').hidden = v !== OTHER; if(v) setErr(sel, ''); }
+sel.insertAdjacentHTML('beforeend', JENIS.map(j => `<optgroup label="${j.n}"><option>${anyOf(j)}</option>${j.cars.map(c => `<option>${c[0]}</option>`).join('')}</optgroup>`).join('') + `<optgroup label="Lain-lain"><option value="${OTHER}">Model lain</option></optgroup>`);
+function setCar(v){ sel.value = v; $('otherBox').hidden = v !== OTHER; if(v) setErr(sel, ''); preview(); }
 sel.addEventListener('change', () => setCar(sel.value));
-$('heroBook').addEventListener('click', e => setCar(e.currentTarget.dataset.car));
 
 const pad = n => String(n).padStart(2,'0');
 const localStr = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
@@ -119,16 +133,47 @@ function updateDuration(){
   dur = span(new Date(mula.value), new Date(pulang.value));
   const p = planFor(dur.days);
   if(p !== suggested){ plan.value = p; suggested = p; } // cadang semula hanya bila cadangan berubah
-  hint.textContent = `Tempoh sewa ${dur.days} hari${dur.exact ? ` (${dur.exact}, dibundarkan)` : ''}. ` + (plan.value === p ? `Pakej ${p} paling sesuai.` : `Anda pilih ${plan.value}; admin akan sahkan kadar.`);
+  hint.textContent = `Tempoh sewa ${dur.days} hari${dur.exact ? ` (${dur.exact}, dibundarkan)` : ''}. ` + (plan.value === p ? `Pakej ${p} paling sesuai.` : `Anda pilih ${plan.value}; admin akan sahkan pakej.`);
 }
 [mula, pulang].forEach(i => i.addEventListener('change', updateDuration));
 plan.addEventListener('change', () => { if(dur) updateDuration(); });
-document.querySelectorAll('[data-plan]').forEach(a => a.addEventListener('click', () => { plan.value = a.dataset.plan; if(dur) updateDuration(); }));
 mula.min = localStr(nowMin());
 
 const WAJIB = [['selCar','Pilih kenderaan.'],['otherCar','Tulis model yang anda cari.'],['lokasi','Isi lokasi hantar atau ambil.'],['destinasi','Isi destinasi anda.'],['nama','Isi nama anda.']];
 const need = id => id !== 'otherCar' || sel.value === OTHER;
 WAJIB.forEach(([id]) => $(id).addEventListener('input', e => { if(e.target.value.trim()) setErr(e.target, ''); }));
+
+const HARI = ['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'], BULAN = ['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
+const fmt = v => { const t = new Date(v), h = t.getHours(); return `${HARI[t.getDay()]}, ${t.getDate()} ${BULAN[t.getMonth()]} ${t.getFullYear()} \u00B7 ${h%12||12}:${pad(t.getMinutes())} ${h<12?'PG':'PTG'}`; };
+
+/* Pratonton mesej, dikemas kini semasa borang diisi */
+function preview(){
+  const v = id => $(id).value.trim();
+  const rows = [['Nama', v('nama')], ['Kenderaan', sel.value === OTHER ? v('otherCar') : sel.value], ['Ambil', mula.value && fmt(mula.value)], ['Pulang', pulang.value && fmt(pulang.value)], ['Pakej', dur ? `${plan.value}, ${dur.days} hari` : plan.value], ['Lokasi', v('lokasi')], ['Destinasi', v('destinasi')]];
+  const dl = document.createElement('dl');
+  rows.forEach(([k, t]) => { const a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = k; b.textContent = t || 'belum diisi'; b.className = t ? '' : 'no'; dl.append(a, b); });
+  $('bubble').replaceChildren(dl);
+  const j = JENIS.find(j => anyOf(j) === sel.value || j.cars.some(c => c[0] === sel.value)) || JENIS[0];
+  const c = j.cars.find(c => c[0] === sel.value) || j.cars[0];
+  if($('chatCar').dataset.f !== c[1]){ $('chatCar').dataset.f = c[1]; $('chatCar').innerHTML = `<img src="${src(c[1])}" alt="" loading="lazy">`; }
+}
+['input','change'].forEach(ev => $('form').addEventListener(ev, preview));
+preview();
+
+/* ---- Pembaris tempoh ---- */
+const range = $('range'), DESC = {Harian:'Urusan kerja, majlis, atau kereta sendiri masuk bengkel.', Mingguan:'Balik kampung, cuti keluarga atau tugasan luar. Lebih jimat daripada sewa harian.', Bulanan:'Kegunaan setiap hari tanpa komitmen pinjaman. Pilihan paling jimat.'};
+function term(){
+  const d = +range.value, p = planFor(d);
+  $('days').firstElementChild.textContent = d; $('tPlan').textContent = `Pakej ${p}`; $('tDesc').textContent = DESC[p]; $('tBook').textContent = `Tempah ${d} hari`;
+  range.style.setProperty('--p', (d-1)/44*100 + '%'); range.setAttribute('aria-valuetext', `${d} hari, pakej ${p}`);
+}
+range.addEventListener('input', term); term();
+$('tBook').addEventListener('click', () => { // isi tarikh pulang ikut bilangan hari; ambil esok 10 pagi jika kosong
+  const a = mula.value ? new Date(mula.value) : new Date();
+  if(!mula.value){ a.setDate(a.getDate()+1); a.setHours(10,0,0,0); mula.value = localStr(a); }
+  a.setDate(a.getDate() + +range.value); pulang.value = localStr(a);
+  updateDuration(); preview();
+});
 
 $('form').addEventListener('submit', e => {
   e.preventDefault();
@@ -139,8 +184,6 @@ $('form').addEventListener('submit', e => {
   if(bad){ bad.focus(); return; }
   updateDuration();
   const d = Object.fromEntries([...new FormData(f)].map(([k, v]) => [k, v.trim()]));
-  const HARI = ['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'], BULAN = ['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
-  const fmt = v => { const t = new Date(v), h = t.getHours(); return `${HARI[t.getDay()]}, ${t.getDate()} ${BULAN[t.getMonth()]} ${t.getFullYear()} \u00B7 ${h%12||12}:${pad(t.getMinutes())} ${h<12?'PG':'PTG'}`; };
   const LINE = '\u2501'.repeat(14);
   const msg = [
     '*TEMPAHAN KERETA*', 'Md Wealth Resource', LINE, '',
@@ -155,5 +198,3 @@ $('form').addEventListener('submit', e => {
 });
 
 $('yr').textContent = new Date().getFullYear();
-const header = $('top'), onScroll = () => header.classList.toggle('scrolled', scrollY > 8);
-addEventListener('scroll', onScroll, {passive:true}); onScroll();
