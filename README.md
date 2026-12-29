@@ -19,3 +19,7 @@ Live melalui GitHub Pages: https://ahmadhussam29609-svg.github.io/mdwealth-resou
 ## Intro
 
 Animasi logo (kira-kira 3 saat) dimainkan sekali setiap sesi pelayar. Untuk tengok semula, buka tetingkap incognito. Untuk mematikannya, buang `<script>` bertanda "Intro" dalam `<head>` di `index.html`.
+
+## Aplikasi skrin utama
+
+`manifest.webmanifest` menetapkan skrin penuh, latar pembuka hitam dan ikon. Selepas ia diubah, buang ikon lama di telefon dan pasang semula.

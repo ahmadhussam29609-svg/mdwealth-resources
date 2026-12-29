@@ -79,7 +79,6 @@ h1{color:inherit;font-size:clamp(25px,6.6vw,30px);font-weight:750;line-height:1.
 .in-m,.in-d,.in-sewa{opacity:0}
 .in-nama{clip-path:inset(0 50%)}
 .in-garis{clip-path:polygon(50% -200%,50% -200%,50% 300%,50% 300%)}
-.intro-skip{position:absolute;right:calc(var(--pad) - 14px);bottom:max(18px,env(safe-area-inset-bottom));min-height:44px;padding:0 14px;color:#b9c4d2;font-size:16px}
 .intro.main .intro-logo{animation:in-undur 1.05s .3s cubic-bezier(.7,0,.16,1) both}
 .intro.main .in-jalan{animation:in-jalan .75s cubic-bezier(.5,0,.2,1) both}
 .intro.main .in-m{animation:in-kiri .6s .8s var(--ease) both}
@@ -87,7 +86,6 @@ h1{color:inherit;font-size:clamp(25px,6.6vw,30px);font-weight:750;line-height:1.
 .intro.main .in-nama{animation:in-buka .65s 1.2s var(--ease) both}
 .intro.main .in-garis{animation:in-garis .7s 1.35s var(--ease) both}
 .intro.main .in-sewa{animation:in-muncul .5s 1.45s var(--ease) both}
-.intro.tutup .intro-skip{visibility:hidden}
 @keyframes in-undur{to{transform:none}}
 @keyframes in-jalan{to{clip-path:polygon(0 0,100% 0,140% 100%,0 100%)}}
 @keyframes in-buka{to{clip-path:inset(0)}}
@@ -95,6 +93,8 @@ h1{color:inherit;font-size:clamp(25px,6.6vw,30px);font-weight:750;line-height:1.
 @keyframes in-kanan{from{transform:translateX(90px);opacity:0}to{transform:none;opacity:1}}
 @keyframes in-muncul{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes in-garis{to{clip-path:polygon(0 -200%,100% -200%,100% 300%,0 300%)}}
+
+header{margin-top:env(safe-area-inset-top)} /* kamera hadapan bila skrin penuh */
 
 /* ---- Senarai kereta ---- */
 .tabs{display:flex;gap:26px;margin:28px calc(-1*var(--pad)) 24px;padding:0 var(--pad);overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}

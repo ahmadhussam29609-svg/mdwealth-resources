@@ -85,7 +85,7 @@ function intro(){
   let wait = 0, closing = false;
   theme.content = '#000';
   show.classList.add('in'); // kereta menunggu di luar skrin
-  const done = () => { root.classList.remove('intro-on'); box.remove(); setPlaying(playing); };
+  const done = () => { root.classList.remove('intro-on'); root.style.background = ''; box.remove(); setPlaying(playing); };
   const close = () => {
     if(closing) return; closing = true;
     clearTimeout(wait); skipOn.forEach(t => removeEventListener(t, close));

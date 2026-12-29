@@ -6,6 +6,21 @@
 <title>Md Wealth Resource | Sewa Kereta Shah Alam, Selangor &amp; KL</title>
 <meta name="description" content="Sewa kereta di Shah Alam, Selangor dan Kuala Lumpur. Sedan, hatchback, SUV, MPV, 4x4, van dan bas. Sewa harian, mingguan atau bulanan, tempah terus melalui WhatsApp.">
 <meta name="theme-color" content="#174f86">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Md Wealth">
+<script>
+// Intro: sekali setiap sesi. Dilangkau jika pautan terus ke bahagian lain atau pengguna mengurangkan animasi.
+try{ if(!sessionStorage.intro && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const r = document.documentElement; sessionStorage.intro = 1; r.classList.add('intro-on'); r.style.background = '#000';
+  document.querySelector('meta[name=theme-color]').content = '#000';
+  setTimeout(() => { r.classList.remove('intro-on'); r.style.background = ''; }, 7000); // jaring keselamatan
+} }catch(e){}
+// Dibuka sebagai aplikasi dari skrin utama: jangan tunjuk bar terjemahan di atas skrin penuh
+if(matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches) document.head.insertAdjacentHTML('beforeend', '<meta name="google" content="notranslate">');
+</script>
 <link rel="canonical" href="https://ahmadhussam29609-svg.github.io/mdwealth-resources/">
 <meta property="og:title" content="Md Wealth Resource | Sewa Kereta Selangor &amp; KL">
 <meta property="og:description" content="Dari sedan sampai bas. Sewa harian, mingguan atau bulanan, tempah terus melalui WhatsApp.">
@@ -26,13 +41,6 @@
 {"@context":"https://schema.org","@type":"AutoRental","name":"Md Wealth Resource","url":"https://ahmadhussam29609-svg.github.io/mdwealth-resources/","image":"https://ahmadhussam29609-svg.github.io/mdwealth-resources/img/kongsi.jpg","telephone":"+601128245301","address":{"@type":"PostalAddress","addressLocality":"Shah Alam","addressRegion":"Selangor","postalCode":"40100","addressCountry":"MY"},"areaServed":["Shah Alam","Selangor","Kuala Lumpur"],"openingHours":"Mo-Su 00:00-23:59"}
 </script>
 <link rel="stylesheet" href="css/gaya.css">
-<script>
-// Intro: sekali setiap sesi. Dilangkau jika pautan terus ke bahagian lain atau pengguna mengurangkan animasi.
-try{ if(!sessionStorage.intro && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-  sessionStorage.intro = 1; document.documentElement.classList.add('intro-on');
-  setTimeout(() => document.documentElement.classList.remove('intro-on'), 7000); // jaring keselamatan
-} }catch(e){}
-</script>
 </head>
 <body>
 
@@ -46,7 +54,6 @@ try{ if(!sessionStorage.intro && !location.hash && !matchMedia('(prefers-reduced
 <div class="intro" id="intro">
   <div class="intro-gold"></div><div class="intro-black"></div>
   <svg class="intro-logo" viewBox="0 0 1270 390" aria-hidden="true"><use class="in-m" href="img/brand/logo.svg#m"/><use class="in-d" href="img/brand/logo.svg#d"/><use class="in-nama" href="img/brand/logo.svg#nama"/><use class="in-jalan" href="img/brand/logo.svg#jalan"/><use class="in-sewa" href="img/brand/logo.svg#sewa"/><use class="in-garis" href="img/brand/logo.svg#garis"/></svg>
-  <button type="button" class="intro-skip">Langkau</button>
 </div>
 
 <a class="skip" href="#utama">Terus ke kandungan</a>
