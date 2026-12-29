@@ -45,6 +45,7 @@ function paint(i){
   show.dataset.tone = j.tone;
   ['bg','word'].forEach(p => show.style.setProperty('--'+p, j[p]));
   show.style.setProperty('--fg', j.tone === 'dark' ? '#fff' : '#062654');
+  show.style.setProperty('--sw', j.tone === 'dark' ? '#e0bf73' : /hatchback|bas/.test(j.k) ? '#062654' : '#80590f'); // aksen logo
   document.querySelector('meta[name=theme-color]').content = j.bg;
   $('heroBook').textContent = `Tempah ${lower(j)}`;
   const list = $('pick');

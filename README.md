@@ -8,7 +8,7 @@ Website sewa kereta Md Wealth Resource (Shah Alam, Selangor & Kuala Lumpur).
 - `js/laman.js`: senarai kereta, bilik pameran, slider tempoh, borang tempahan ke WhatsApp
 - `img/kereta/`: foto contoh setiap model (latar telus, 1000px lebar)
 - `img/kongsi.jpg`: gambar pratonton bila link dikongsi
-- `img/brand/`: logo & favicon
+- `img/brand/`: `logo.svg` (warna ikut latar melalui `color` dan `--sw`), `ikon.svg` dan `ikon-180.png` untuk ikon tab dan telefon
 
 Untuk tambah atau tukar kereta, edit senarai `JENIS` dalam `js/laman.js` dan letak gambar
 latar telus (`.webp`) dalam `img/kereta/`. Kereta pertama setiap jenis dipaparkan besar.
