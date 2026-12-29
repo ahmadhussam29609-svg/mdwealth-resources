@@ -15,3 +15,7 @@ latar telus (`.webp`) dalam `img/kereta/`. Kereta pertama setiap jenis dipaparka
 Harga sengaja tidak dipaparkan buat masa ini.
 
 Live melalui GitHub Pages: https://ahmadhussam29609-svg.github.io/mdwealth-resources/
+
+## Intro
+
+Animasi logo (kira-kira 3 saat) dimainkan sekali setiap sesi pelayar. Untuk tengok semula, buka tetingkap incognito. Untuk mematikannya, buang `<script>` bertanda "Intro" dalam `<head>` di `index.html`.

@@ -77,7 +77,40 @@ function setPlaying(on){
 $('pick').addEventListener('click', e => { const b = e.target.closest('button'); if(b){ setPlaying(false); go(+b.dataset.i); openTab(JENIS[+b.dataset.i].k); } });
 pauseBtn.addEventListener('click', () => setPlaying(!playing));
 $('heroBook').addEventListener('click', () => { setPlaying(false); setCar(anyOf(JENIS[at])); });
-paint(0); fitWord(); setPlaying(playing);
+/* ---- Intro ----
+   Jalan emas dilukis, logo terbentuk, kemudian logo terbang ke pengepala sambil kereta masuk menolak tirai hitam. */
+function intro(){
+  const root = document.documentElement, box = $('intro'), logo = box.querySelector('.intro-logo'), theme = document.querySelector('meta[name=theme-color]');
+  const skipOn = ['pointerdown','keydown','wheel'];
+  let wait = 0, closing = false;
+  theme.content = '#000';
+  show.classList.add('in'); // kereta menunggu di luar skrin
+  const done = () => { root.classList.remove('intro-on'); box.remove(); setPlaying(playing); };
+  const close = () => {
+    if(closing) return; closing = true;
+    clearTimeout(wait); skipOn.forEach(t => removeEventListener(t, close));
+    const now = getComputedStyle(logo).transform, opt = {duration: 850, easing: 'cubic-bezier(.7,0,.16,1)', fill: 'both'};
+    box.classList.add('tutup'); box.classList.remove('main');
+    logo.querySelectorAll('use').forEach(u => { u.style.clipPath = 'none'; u.style.opacity = 1; });
+    logo.style.transform = 'none'; logo.style.transformOrigin = '0 0';
+    const a = logo.getBoundingClientRect(), b = show.querySelector('.brand .logo').getBoundingClientRect();
+    const from = now === 'none' ? 'none' : `translate(${a.width*.5}px,${a.height*.34}px) ${now} translate(${-a.width*.5}px,${-a.height*.34}px)`;
+    logo.animate([{transform: from}, {transform: `translate(${b.left-a.left}px,${b.top-a.top}px) scale(${b.width/a.width})`}], opt);
+    const gone = [{transform: 'skewX(-22deg)'}, {transform: 'translateX(-110%) skewX(-22deg)'}];
+    box.querySelector('.intro-black').animate(gone, opt);
+    box.querySelector('.intro-gold').animate(gone, {...opt, delay: 40}).onfinish = done;
+    theme.content = JENIS[at].bg;
+    setTimeout(() => { void show.offsetWidth; show.classList.remove('in'); }, 330);
+  };
+  skipOn.forEach(t => addEventListener(t, close, {passive: true}));
+  const img = new Image(); img.src = 'img/brand/logo.svg';
+  Promise.race([Promise.all([img.decode(), document.fonts.ready]).catch(() => {}), new Promise(r => setTimeout(r, 1200))]).then(() => {
+    if(closing) return;
+    box.classList.add('main'); wait = setTimeout(close, 2350);
+  });
+}
+paint(0); fitWord();
+if(document.documentElement.classList.contains('intro-on')) intro(); else setPlaying(playing);
 document.fonts.ready.then(fitWord);
 addEventListener('resize', fitWord);
 
