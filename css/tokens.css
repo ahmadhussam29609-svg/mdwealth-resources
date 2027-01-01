@@ -1,3 +1,9 @@
+/* Fon disimpan dalam website (lesen: font/OFL.txt). "… ganti" ialah fon telefon yang dilaraskan supaya tulisan tidak melompat semasa fon dimuatkan. */
+@font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("../font/barlow-400.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url("../font/barlow-600.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 700; font-display: swap; src: url("../font/barlow-semicondensed-700.woff2") format("woff2"); }
+@font-face { font-family: "Barlow ganti"; src: local("Arial"), local("Roboto"); size-adjust: 95.3%; ascent-override: 104.9%; descent-override: 21%; line-gap-override: 0%; }
+@font-face { font-family: "Barlow SC ganti"; font-weight: 700; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"); size-adjust: 83.7%; ascent-override: 119.4%; descent-override: 23.9%; line-gap-override: 0%; }
 :root {
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
   --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
@@ -12,7 +18,7 @@
   --color-ink: oklch(18% 0.008 85); --color-ink-2: oklch(36% 0.012 85); --color-muted: oklch(48% 0.014 85);
   --color-rule: oklch(82% 0.014 85);
   --color-accent: oklch(79% 0.123 85); --color-accent-ink: oklch(18% 0.008 85); --color-focus: oklch(52% 0.11 75);
-  --font-display: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif; --font-body: "Barlow", system-ui, sans-serif; 
+  --font-display: "Barlow Semi Condensed", "Barlow SC ganti", "Arial Narrow", system-ui, sans-serif; --font-body: "Barlow", "Barlow ganti", system-ui, sans-serif; 
   --radius-card: 4px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
   --tracking-display: -0.015em;
   /* malam: permukaan hitam logo */

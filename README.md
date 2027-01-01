@@ -5,7 +5,8 @@ Website sewa kereta Md Wealth Resource (Shah Alam, Selangor & Kuala Lumpur).
 - `index.html`: kandungan halaman
 - `kredit.html`: kredit foto kereta (wajib dikekalkan, syarat lesen foto)
 - `css/gaya.css`: reka bentuk (`css/tokens.css`: warna, fon dan jarak; `css/base.css`: peraturan asas)
-- `img/kereta/kecil/`: versi 480px foto yang sama; tambah fail di sini juga bila tambah kereta
+- `img/kereta/kecil/` dan `img/kereta/sederhana/`: versi 480px dan 720px foto yang sama; tambah kedua-duanya juga bila tambah kereta
+- `font/`: fon Barlow, disimpan sendiri (lesen OFL)
 - `js/laman.js`: senarai kereta, pemilih kereta, slider tempoh, borang tempahan ke WhatsApp
 - `img/kereta/`: foto contoh setiap model (latar telus, 1000px lebar)
 - `img/kongsi.jpg`: gambar pratonton bila link dikongsi

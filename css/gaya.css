@@ -5,7 +5,7 @@
 /* Hallmark · dropped #word, #car, #pause, i-pause, i-play · the rotating showroom is gone, so its word, stage and pause control have nothing to control */
 /* Hallmark · answered F4 · a gold button vanishes on paper and on the gold band, so those two surfaces use the ink fill */
 /* Hallmark · dismissed 58 · the h1 is the owner's own line and names all three service areas */
-/* Hallmark · waive 39b · button.baris holds an 80px car photo · the row is a picture to choose from, as tall as its photo */
+/* Hallmark · waive 39b · button.baris shows each kereta (Honda City, Toyota Vios) as a photo · the row is a picture to choose from, as tall as its photo */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -188,6 +188,24 @@ footer{--color-focus:var(--color-accent);padding-block:var(--space-2xl) calc(var
 .credit h1{margin-block:var(--space-lg) var(--space-md)}
 .credit ul{margin-top:var(--space-lg)}
 .credit li{padding-block:var(--space-sm);border-bottom:1px solid var(--color-rule);overflow-wrap:anywhere}
+
+/* ---- Petunjuk leret: hujung baris pudar selagi ada lagi di sebelah ---- */
+@property --pudar-kiri{syntax:"<length>";inherits:false;initial-value:0px}
+@property --pudar-kanan{syntax:"<length>";inherits:false;initial-value:0px}
+@supports(animation-timeline:scroll(self inline)){
+  .pick,.tabs{--pudar:3rem;mask:linear-gradient(90deg,transparent,black var(--pudar-kiri),black calc(100% - var(--pudar-kanan)),transparent);animation:pudar-kiri linear both,pudar-kanan linear both;animation-timeline:scroll(self inline);animation-range:0 var(--pudar),calc(100% - var(--pudar)) 100%}
+  @keyframes pudar-kiri{to{--pudar-kiri:var(--pudar)}}
+  @keyframes pudar-kanan{from{--pudar-kanan:var(--pudar)}}
+}
+
+/* ---- Soalan dibuka dengan lembut jika pelayar menyokong ---- */
+@media(prefers-reduced-motion:no-preference){
+  @supports(interpolate-size:allow-keywords){
+    .faq-list{interpolate-size:allow-keywords}
+    details::details-content{block-size:0;overflow:clip;transition:block-size var(--dur-long) var(--ease-out),content-visibility var(--dur-long) allow-discrete}
+    details[open]::details-content{block-size:auto}
+  }
+}
 
 @media(min-width:40rem){
   .two{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-lg)}

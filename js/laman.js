@@ -24,6 +24,7 @@ const JENIS = [
 const $ = id => document.getElementById(id);
 const byKey = k => JENIS.find(j => j.k === k);
 const src = f => `img/kereta/${f}.webp`;
+const srcset = f => `img/kereta/kecil/${f}.webp 480w, img/kereta/sederhana/${f}.webp 720w, ${src(f)} 1000w`;
 const anyOf = j => `${j.n} (mana-mana model)`;
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -84,13 +85,15 @@ function openTab(k){
   stage(j.cars[0]);
 }
 function stage([n, f, s]){
-  $('pentas').innerHTML = `<h3>${n}</h3><p>${s}</p><img src="${src(f)}" srcset="img/kereta/kecil/${f}.webp 480w, ${src(f)} 1000w" sizes="(min-width: 60rem) 55vw, 92vw" width="1000" height="560" alt="${n}"><button type="button" class="btn" data-car="${n}">Tempah ${n}</button>`;
+  $('pentas').innerHTML = `<h3>${n}</h3><p>${s}</p><img src="${src(f)}" srcset="${srcset(f)}" sizes="(min-width: 60rem) 55vw, 80vw" width="1000" height="560" alt="${n}" loading="lazy"><button type="button" class="btn" data-car="${n}">Tempah ${n}</button>`;
   $('senarai').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.pilih === f));
 }
 tabs.addEventListener('click', e => { const b = e.target.closest('button'); if(b) openTab(b.dataset.k); });
 tabs.addEventListener('keydown', e => {
-  const d = {ArrowRight:1, ArrowLeft:-1}[e.key]; if(!d) return;
-  const n = (JENIS.findIndex(j => j.k === e.target.dataset.k) + d + JENIS.length) % JENIS.length;
+  const at = JENIS.findIndex(j => j.k === e.target.dataset.k), end = JENIS.length - 1;
+  const n = {ArrowRight: at === end ? 0 : at + 1, ArrowLeft: at ? at - 1 : end, Home: 0, End: end}[e.key];
+  if(n === undefined) return;
+  e.preventDefault();
   openTab(JENIS[n].k); tabs.children[n].focus();
 });
 const toForm = v => { setCar(v); $('tempah').scrollIntoView(); (v === OTHER ? $('otherCar') : sel).focus({preventScroll:true}); };
@@ -156,7 +159,7 @@ function preview(){
   $('bubble').replaceChildren(dl);
   const j = JENIS.find(j => anyOf(j) === sel.value || j.cars.some(c => c[0] === sel.value)) || JENIS[0];
   const c = j.cars.find(c => c[0] === sel.value) || j.cars[0];
-  if($('chatCar').dataset.f !== c[1]){ $('chatCar').dataset.f = c[1]; $('chatCar').innerHTML = `<img src="${src(c[1])}" alt="" loading="lazy">`; }
+  if($('chatCar').dataset.f !== c[1]){ $('chatCar').dataset.f = c[1]; $('chatCar').innerHTML = `<img loading="lazy" sizes="360px" srcset="${srcset(c[1])}" src="${src(c[1])}" alt="">`; }
 }
 ['input','change'].forEach(ev => $('form').addEventListener(ev, preview));
 preview();

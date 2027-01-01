@@ -33,9 +33,8 @@ if(matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches)
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="img/brand/ikon.svg">
 <link rel="apple-touch-icon" href="img/brand/ikon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700&amp;family=Barlow:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="font/barlow-semicondensed-700.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="font/barlow-400.woff2" crossorigin>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"AutoRental","name":"Md Wealth Resource","url":"https://ahmadhussam29609-svg.github.io/mdwealth-resources/","image":"https://ahmadhussam29609-svg.github.io/mdwealth-resources/img/kongsi.jpg","telephone":"+601128245301","address":{"@type":"PostalAddress","addressLocality":"Shah Alam","addressRegion":"Selangor","postalCode":"40100","addressCountry":"MY"},"areaServed":["Shah Alam","Selangor","Kuala Lumpur"],"openingHours":"Mo-Su 00:00-23:59"}
 </script>
@@ -72,13 +71,13 @@ if(matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches)
       </div>
     </div>
     <div class="keluarga" id="keluarga" role="img" aria-label="Tujuh jenis kenderaan: bas, van, 4x4, MPV, SUV, hatchback dan sedan">
-      <div class="v v-bas" data-k="bas"><img src="img/kereta/scania.webp" srcset="img/kereta/kecil/scania.webp 480w, img/kereta/scania.webp 1000w" sizes="(min-width: 60rem) 52vw, 100vw" width="1000" height="467" alt="" fetchpriority="high"></div>
-      <div class="v v-van" data-k="van"><img src="img/kereta/hiace.webp" srcset="img/kereta/kecil/hiace.webp 480w, img/kereta/hiace.webp 1000w" sizes="(min-width: 60rem) 27vw, 55vw" width="1000" height="734" alt=""></div>
-      <div class="v v-pickup" data-k="pickup"><img src="img/kereta/dmax.webp" srcset="img/kereta/kecil/dmax.webp 480w, img/kereta/dmax.webp 1000w" sizes="(min-width: 60rem) 27vw, 55vw" width="1000" height="438" alt=""></div>
-      <div class="v v-mpv" data-k="mpv"><img src="img/kereta/alphard.webp" srcset="img/kereta/kecil/alphard.webp 480w, img/kereta/alphard.webp 1000w" sizes="(min-width: 60rem) 27vw, 55vw" width="1000" height="641" alt=""></div>
-      <div class="v v-suv" data-k="suv"><img src="img/kereta/ativa.webp" srcset="img/kereta/kecil/ativa.webp 480w, img/kereta/ativa.webp 1000w" sizes="(min-width: 60rem) 27vw, 55vw" width="1000" height="477" alt=""></div>
-      <div class="v v-hatchback" data-k="hatchback"><img src="img/kereta/myvi.webp" srcset="img/kereta/kecil/myvi.webp 480w, img/kereta/myvi.webp 1000w" sizes="(min-width: 60rem) 27vw, 55vw" width="1000" height="438" alt=""></div>
-      <div class="v v-sedan" data-k="sedan"><img src="img/kereta/vios.webp" srcset="img/kereta/kecil/vios.webp 480w, img/kereta/vios.webp 1000w" sizes="(min-width: 60rem) 27vw, 55vw" width="1000" height="606" alt=""></div>
+      <div class="v v-bas" data-k="bas"><img src="img/kereta/scania.webp" srcset="img/kereta/kecil/scania.webp 480w, img/kereta/sederhana/scania.webp 720w, img/kereta/scania.webp 1000w" sizes="(min-width: 60rem) 52vw, (min-width: 40rem) 639px, 94vw" width="1000" height="467" alt="" fetchpriority="high"></div>
+      <div class="v v-van" data-k="van"><img src="img/kereta/hiace.webp" srcset="img/kereta/kecil/hiace.webp 480w, img/kereta/sederhana/hiace.webp 720w, img/kereta/hiace.webp 1000w" sizes="(min-width: 60rem) 25vw, (min-width: 40rem) 299px, 44vw" width="1000" height="734" alt=""></div>
+      <div class="v v-pickup" data-k="pickup"><img src="img/kereta/dmax.webp" srcset="img/kereta/kecil/dmax.webp 480w, img/kereta/sederhana/dmax.webp 720w, img/kereta/dmax.webp 1000w" sizes="(min-width: 60rem) 30vw, (min-width: 40rem) 381px, 56vw" width="1000" height="438" alt=""></div>
+      <div class="v v-mpv" data-k="mpv"><img src="img/kereta/alphard.webp" srcset="img/kereta/kecil/alphard.webp 480w, img/kereta/sederhana/alphard.webp 720w, img/kereta/alphard.webp 1000w" sizes="(min-width: 60rem) 25vw, (min-width: 40rem) 313px, 46vw" width="1000" height="641" alt=""></div>
+      <div class="v v-suv" data-k="suv"><img src="img/kereta/ativa.webp" srcset="img/kereta/kecil/ativa.webp 480w, img/kereta/sederhana/ativa.webp 720w, img/kereta/ativa.webp 1000w" sizes="(min-width: 60rem) 26vw, (min-width: 40rem) 340px, 50vw" width="1000" height="477" alt=""></div>
+      <div class="v v-hatchback" data-k="hatchback"><img src="img/kereta/myvi.webp" srcset="img/kereta/kecil/myvi.webp 480w, img/kereta/sederhana/myvi.webp 720w, img/kereta/myvi.webp 1000w" sizes="(min-width: 60rem) 30vw, (min-width: 40rem) 333px, 49vw" width="1000" height="438" alt=""></div>
+      <div class="v v-sedan" data-k="sedan"><img src="img/kereta/vios.webp" srcset="img/kereta/kecil/vios.webp 480w, img/kereta/sederhana/vios.webp 720w, img/kereta/vios.webp 1000w" sizes="(min-width: 60rem) 29vw, (min-width: 40rem) 326px, 48vw" width="1000" height="606" alt=""></div>
     </div>
     <div class="container pick" id="pick" role="group" aria-label="Pilih jenis kereta"></div>
   </section>
@@ -103,32 +102,33 @@ if(matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches)
 <section id="tempoh" class="term">
   <div class="container term-grid">
     <h2>Berapa lama nak sewa?</h2>
-    <output class="days" id="days" for="range"><b>3</b> <span>hari</span></output>
+    <output class="days" id="days" for="range" aria-live="off"><b>3</b> <span>hari</span></output>
     <div class="term-info"><h3 id="tPlan">Pakej Harian</h3><p id="tDesc"></p><a href="#tempah" class="btn btn-ink" id="tBook">Tempah 3 hari</a></div>
   </div>
   <div class="jalan" id="jalan">
     <input type="range" id="range" min="1" max="45" value="3" aria-label="Bilangan hari sewa">
-    <img src="img/kereta/hilux.webp" width="1000" height="412" alt="" loading="lazy">
+    <img src="img/kereta/hilux.webp" srcset="img/kereta/kecil/hilux.webp 480w, img/kereta/sederhana/hilux.webp 720w" sizes="(min-width: 60rem) 330px, 150px" width="1000" height="412" alt="" loading="lazy">
   </div>
   <ul class="container ruler" id="ruler" aria-hidden="true"><li data-p="Harian">Harian <small>1 hingga 6 hari</small></li><li data-p="Mingguan">Mingguan <small>7 hingga 29 hari</small></li><li data-p="Bulanan">Bulanan <small>30 hari ke atas</small></li></ul>
 </section>
 
 <section id="tempah" class="book">
   <div class="container book-grid">
-    <h2>Isi borang, kami uruskan selebihnya</h2>
-    <form class="form" id="form" novalidate>
-      <div class="f"><label for="selCar">Kenderaan</label><select name="kereta" id="selCar" required aria-describedby="selCarErr"><option value="">Pilih kenderaan</option></select><p class="ferr" id="selCarErr" role="alert"></p></div>
-      <div class="f" id="otherBox" hidden><label for="otherCar">Model yang anda cari</label><input id="otherCar" name="lain" placeholder="Cth: Toyota Vellfire" aria-describedby="otherCarErr"><p class="ferr" id="otherCarErr" role="alert"></p></div>
+    <h2 id="tajuk-borang">Isi borang, kami uruskan selebihnya</h2>
+    <form class="form" id="form" aria-labelledby="tajuk-borang" novalidate>
+      <p class="hint">Isi semua ruangan. Catatan sahaja pilihan.</p>
+      <div class="f"><label for="selCar">Kenderaan</label><select name="kereta" id="selCar" required aria-describedby="selCarErr"><option value="">Pilih kenderaan</option></select><p class="ferr" id="selCarErr"></p></div>
+      <div class="f" id="otherBox" hidden><label for="otherCar">Model yang anda cari</label><input id="otherCar" name="lain" autocomplete="off" enterkeyhint="next" placeholder="Cth: Toyota Vellfire" aria-describedby="otherCarErr"><p class="ferr" id="otherCarErr"></p></div>
       <div class="two">
         <div class="f"><label for="mula">Ambil</label><input type="datetime-local" id="mula" name="mula" required aria-describedby="mulaErr"><p class="ferr" id="mulaErr" role="alert"></p></div>
         <div class="f"><label for="pulang">Pulang</label><input type="datetime-local" id="pulang" name="pulang" required aria-describedby="pulangErr"><p class="ferr" id="pulangErr" role="alert"></p></div>
       </div>
-      <div class="f"><label for="selPlan">Pakej</label><select name="pakej" id="selPlan"><option>Harian</option><option>Mingguan</option><option>Bulanan</option></select><p class="hint" id="planHint" aria-live="polite">Dipilih secara automatik selepas anda isi tarikh.</p></div>
+      <div class="f"><label for="selPlan">Pakej</label><select name="pakej" id="selPlan" aria-describedby="planHint"><option>Harian</option><option>Mingguan</option><option>Bulanan</option></select><p class="hint" id="planHint" aria-live="polite">Dipilih secara automatik selepas anda isi tarikh.</p></div>
       <div class="two">
-        <div class="f"><label for="lokasi">Lokasi hantar atau ambil</label><input id="lokasi" name="lokasi" required placeholder="Cth: Seksyen 7 Shah Alam" aria-describedby="lokasiErr"><p class="ferr" id="lokasiErr" role="alert"></p></div>
-        <div class="f"><label for="destinasi">Destinasi</label><input id="destinasi" name="destinasi" required placeholder="Cth: Kota Bharu" aria-describedby="destinasiErr"><p class="ferr" id="destinasiErr" role="alert"></p></div>
+        <div class="f"><label for="lokasi">Lokasi hantar atau ambil</label><input id="lokasi" name="lokasi" required autocomplete="street-address" enterkeyhint="next" placeholder="Cth: Seksyen 7 Shah Alam" aria-describedby="lokasiErr"><p class="ferr" id="lokasiErr"></p></div>
+        <div class="f"><label for="destinasi">Destinasi</label><input id="destinasi" name="destinasi" required autocomplete="off" enterkeyhint="next" placeholder="Cth: Kota Bharu" aria-describedby="destinasiErr"><p class="ferr" id="destinasiErr"></p></div>
       </div>
-      <div class="f"><label for="nama">Nama penuh</label><input id="nama" name="nama" required autocomplete="name" aria-describedby="namaErr"><p class="ferr" id="namaErr" role="alert"></p></div>
+      <div class="f"><label for="nama">Nama penuh</label><input id="nama" name="nama" required autocomplete="name" autocapitalize="words" spellcheck="false" enterkeyhint="next" aria-describedby="namaErr"><p class="ferr" id="namaErr"></p></div>
       <div class="f"><label for="nota">Catatan <small>(pilihan)</small></label><textarea id="nota" name="nota" rows="2" placeholder="Cth: Perlukan kerusi bayi"></textarea></div>
       <button class="btn btn-ink btn-block" type="submit"><svg class="wa" aria-hidden="true"><use href="#i-wa"/></svg>Hantar ke WhatsApp</button>
       <p class="hint center">Tiada bayaran online di website ini.</p>
