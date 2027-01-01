@@ -3,21 +3,21 @@ const WA = '601128245301';
 const OTHER = '__lain';
 
 /* JENIS KERETA: [nama, nama fail dalam img/kereta, keterangan ringkas]
- * Kereta pertama setiap jenis dipaparkan besar. bg/word/tone: warna bilik pameran. */
+ * Kereta pertama setiap jenis dipaparkan dahulu. */
 const JENIS = [
-  {k:'sedan', n:'Sedan', bg:'#174f86', word:'#2f6ea9', tone:'dark', cars:[
+  {k:'sedan', n:'Sedan', cars:[
     ['Honda City','city','5 orang'],['Toyota Vios','vios','5 orang'],['Perodua Bezza','bezza','5 orang'],['Proton Saga','saga','5 orang'],['Proton Persona','persona','5 orang']]},
-  {k:'hatchback', n:'Hatchback', bg:'#e0bf73', word:'#ecd59d', tone:'light', cars:[
+  {k:'hatchback', n:'Hatchback', cars:[
     ['Perodua Myvi','myvi','5 orang'],['Perodua Axia','axia','5 orang'],['Proton Iriz','iriz','5 orang'],['Toyota Yaris','yaris','5 orang'],['Honda Jazz','jazz','5 orang']]},
-  {k:'suv', n:'SUV', bg:'#a9c8ea', word:'#c8dcf2', tone:'light', cars:[
+  {k:'suv', n:'SUV', cars:[
     ['Proton X50','x50','5 orang'],['Perodua Ativa','ativa','5 orang'],['Proton X70','x70','5 orang'],['Honda HR-V','hrv','5 orang'],['Toyota Corolla Cross','cross','5 orang']]},
-  {k:'mpv', n:'MPV', bg:'#062654', word:'#17407a', tone:'dark', cars:[
+  {k:'mpv', n:'MPV', cars:[
     ['Toyota Alphard','alphard','7 orang'],['Perodua Alza','alza','7 orang'],['Toyota Innova','innova','8 orang'],['Toyota Vellfire','vellfire','7 orang'],['Kia Carnival','carnival','11 orang']]},
-  {k:'pickup', n:'4x4', bg:'#d5dde6', word:'#eaeff4', tone:'light', cars:[
+  {k:'pickup', n:'4x4', cars:[
     ['Toyota Hilux','hilux','5 orang'],['Ford Ranger','ranger','5 orang'],['Isuzu D-Max','dmax','5 orang'],['Mitsubishi Triton','triton','5 orang'],['Nissan Navara','navara','5 orang']]},
-  {k:'van', n:'Van', bg:'#2265A2', word:'#3f82bf', tone:'dark', cars:[
+  {k:'van', n:'Van', cars:[
     ['Toyota Hiace','hiace','Van penumpang'],['Nissan Urvan','urvan','Van penumpang'],['Hyundai Staria','staria','Van keluarga'],['Hyundai Starex','starex','Van keluarga'],['Ford Transit','transit','Van penumpang']]},
-  {k:'bas', n:'Bas', bg:'#C09C53', word:'#d4b678', tone:'light', cars:[
+  {k:'bas', n:'Bas', cars:[
     ['Scania','scania','Bas persiaran'],['Volvo','volvo','Bas persiaran'],['Mercedes-Benz Tourismo','tourismo','Bas persiaran'],['Toyota Coaster','coaster','Bas mini'],['Mitsubishi Rosa','rosa','Bas mini']]},
 ];
 
@@ -26,57 +26,18 @@ const byKey = k => JENIS.find(j => j.k === k);
 const src = f => `img/kereta/${f}.webp`;
 const anyOf = j => `${j.n} (mana-mana model)`;
 const still = matchMedia('(prefers-reduced-motion: reduce)');
-const arrow = '<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>';
-const lower = j => /^(SUV|MPV|4x4)$/.test(j.n) ? j.n : j.n.toLowerCase();
 
-/* ---- Bilik pameran ---- */
-const show = $('show'), word = $('word').firstElementChild, carImg = $('car').firstElementChild, pauseBtn = $('pause');
-let at = 0, turn = 0, timer = 0, playing = !still.matches;
-$('pick').innerHTML = JENIS.map((j, i) => `<button type="button" data-i="${i}">${j.n}</button>`).join('');
-function fitWord(){ // perkataan memenuhi lebar atau tinggi, yang mana kecil dahulu
-  word.style.fontSize = '100px';
-  const box = {width: $('word').clientWidth, height: $('word').clientHeight}, w = word.offsetWidth;
-  const size = Math.min(box.width/w*100, box.height/.74);
-  word.style.fontSize = size + 'px';
-  $('word').style.transform = `scaleY(${Math.min(1.55, Math.max(1, box.height*.95/(size*.74)))})`; // tinggikan huruf pada skrin sempit
-}
-function paint(i){
-  const j = JENIS[i]; at = i;
-  show.dataset.tone = j.tone;
-  ['bg','word'].forEach(p => show.style.setProperty('--'+p, j[p]));
-  show.style.setProperty('--fg', j.tone === 'dark' ? '#fff' : '#062654');
-  show.style.setProperty('--sw', j.tone === 'dark' ? '#e0bf73' : /hatchback|bas/.test(j.k) ? '#062654' : '#80590f'); // aksen logo
-  document.querySelector('meta[name=theme-color]').content = j.bg;
-  $('heroBook').textContent = `Tempah ${lower(j)}`;
-  const list = $('pick');
-  [...list.children].forEach((b, n) => b.setAttribute('aria-pressed', n === i));
-  const b = list.children[i];
-  list.scrollTo({left: b.offsetLeft - list.offsetLeft - (list.clientWidth - b.offsetWidth)/2, behavior: still.matches ? 'auto' : 'smooth'});
-}
-function go(i){
-  if(i === at) return;
-  const id = ++turn, j = JENIS[i], next = new Image();
-  next.src = src(j.cars[0][1]);
-  paint(i);
-  show.classList.add('out');
-  Promise.all([next.decode().catch(() => {}), new Promise(r => setTimeout(r, still.matches ? 0 : 270))]).then(() => {
-    if(id !== turn) return;
-    word.textContent = j.n.toUpperCase(); carImg.src = next.src; fitWord();
-    show.classList.remove('out'); show.classList.add('in');
-    void show.offsetWidth;
-    show.classList.remove('in');
-  });
-}
-function setPlaying(on){
-  playing = on; clearInterval(timer);
-  if(on) timer = setInterval(() => { if(!document.hidden && scrollY < innerHeight*.6) go((at+1) % JENIS.length); }, 4800);
-  pauseBtn.setAttribute('aria-pressed', !on);
-  pauseBtn.setAttribute('aria-label', on ? 'Jeda paparan automatik' : 'Main paparan automatik');
-  pauseBtn.querySelector('use').setAttribute('href', on ? '#i-pause' : '#i-play');
-}
-$('pick').addEventListener('click', e => { const b = e.target.closest('button'); if(b){ setPlaying(false); go(+b.dataset.i); openTab(JENIS[+b.dataset.i].k); } });
-pauseBtn.addEventListener('click', () => setPlaying(!playing));
-$('heroBook').addEventListener('click', () => { setPlaying(false); setCar(anyOf(JENIS[at])); });
+/* ---- Foto keluarga: tujuh jenis, pilih satu untuk terangkannya ---- */
+const show = $('show'), keluarga = $('keluarga');
+$('pick').innerHTML = JENIS.map(j => `<button type="button" data-k="${j.k}">${j.n}</button>`).join('');
+const spot = k => { keluarga.classList.toggle('pilih', !!k); [...keluarga.children].forEach(v => v.classList.toggle('on', v.dataset.k === k)); };
+const pickOf = e => e.target.closest('[data-k]')?.dataset.k;
+$('pick').addEventListener('pointerover', e => { if(e.pointerType === 'mouse') spot(pickOf(e)); });
+$('pick').addEventListener('pointerleave', () => spot());
+$('pick').addEventListener('focusin', e => { if(e.target.matches(':focus-visible')) spot(pickOf(e)); });
+$('pick').addEventListener('focusout', () => spot());
+[$('pick'), keluarga].forEach(el => el.addEventListener('click', e => { const k = pickOf(e); if(k){ openTab(k); $('kereta').scrollIntoView(); } }));
+
 /* ---- Intro ----
    Jalan emas dilukis, logo terbentuk, kemudian logo terbang ke pengepala sambil kereta masuk menolak tirai hitam. */
 function intro(){
@@ -84,8 +45,8 @@ function intro(){
   const skipOn = ['pointerdown','keydown','wheel'];
   let wait = 0, closing = false;
   theme.content = '#000';
-  show.classList.add('in'); // kereta menunggu di luar skrin
-  const done = () => { root.classList.remove('intro-on'); root.style.background = ''; box.remove(); setPlaying(playing); };
+  show.classList.add('in'); // kenderaan menunggu di luar skrin
+  const done = () => { root.classList.remove('intro-on'); root.style.background = ''; box.remove(); };
   const close = () => {
     if(closing) return; closing = true;
     clearTimeout(wait); skipOn.forEach(t => removeEventListener(t, close));
@@ -99,7 +60,7 @@ function intro(){
     const gone = [{transform: 'skewX(-22deg)'}, {transform: 'translateX(-110%) skewX(-22deg)'}];
     box.querySelector('.intro-black').animate(gone, opt);
     box.querySelector('.intro-gold').animate(gone, {...opt, delay: 40}).onfinish = done;
-    theme.content = JENIS[at].bg;
+    theme.content = '#080604';
     setTimeout(() => { void show.offsetWidth; show.classList.remove('in'); }, 330);
   };
   skipOn.forEach(t => addEventListener(t, close, {passive: true}));
@@ -109,10 +70,7 @@ function intro(){
     box.classList.add('main'); wait = setTimeout(close, 2350);
   });
 }
-paint(0); fitWord();
-if(document.documentElement.classList.contains('intro-on')) intro(); else setPlaying(playing);
-document.fonts.ready.then(fitWord);
-addEventListener('resize', fitWord);
+if(document.documentElement.classList.contains('intro-on')) intro();
 
 /* ---- Senarai kereta ---- */
 const tabs = $('tabs'), cars = $('cars');
@@ -122,8 +80,12 @@ function openTab(k){
   [...tabs.children].forEach(b => { const on = b.dataset.k === k; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
   const t = $('tab-'+k); tabs.scrollTo({left: t.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - t.offsetWidth)/2, behavior: still.matches ? 'auto' : 'smooth'});
   cars.setAttribute('aria-labelledby', 'tab-'+k);
-  cars.innerHTML = j.cars.map(([n, f, s], i) => `<button type="button" class="card${i ? '' : ' big'}" data-car="${n}" style="--n:${i};--bg:${j.bg};--fg:${j.tone === 'dark' ? '#fff' : '#062654'}">
-    <b>${n}</b><small>${s}</small><span class="im"><img src="${src(f)}" alt="" loading="lazy"></span><span class="go">Tempah${arrow}</span></button>`).join('');
+  $('senarai').innerHTML = j.cars.map(([n, f, s]) => `<li><button type="button" class="baris" data-pilih="${f}"><img src="img/kereta/kecil/${f}.webp" width="480" height="270" alt="" loading="lazy"><span><b>${n}</b><small>${s}</small></span></button></li>`).join('');
+  stage(j.cars[0]);
+}
+function stage([n, f, s]){
+  $('pentas').innerHTML = `<h3>${n}</h3><p>${s}</p><img src="${src(f)}" srcset="img/kereta/kecil/${f}.webp 480w, ${src(f)} 1000w" sizes="(min-width: 60rem) 55vw, 92vw" width="1000" height="560" alt="${n}"><button type="button" class="btn" data-car="${n}">Tempah ${n}</button>`;
+  $('senarai').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.pilih === f));
 }
 tabs.addEventListener('click', e => { const b = e.target.closest('button'); if(b) openTab(b.dataset.k); });
 tabs.addEventListener('keydown', e => {
@@ -132,7 +94,12 @@ tabs.addEventListener('keydown', e => {
   openTab(JENIS[n].k); tabs.children[n].focus();
 });
 const toForm = v => { setCar(v); $('tempah').scrollIntoView(); (v === OTHER ? $('otherCar') : sel).focus({preventScroll:true}); };
-cars.addEventListener('click', e => { const b = e.target.closest('[data-car]'); if(b) toForm(b.dataset.car); });
+cars.addEventListener('click', e => {
+  const b = e.target.closest('[data-car]'); if(b) return toForm(b.dataset.car);
+  const r = e.target.closest('[data-pilih]'); if(!r) return;
+  stage(JENIS.flatMap(j => j.cars).find(c => c[1] === r.dataset.pilih));
+  if($('pentas').getBoundingClientRect().top < 0) $('pentas').scrollIntoView(); // telefon: tunjuk semula kereta besar
+});
 $('askOther').addEventListener('click', () => toForm(OTHER));
 openTab('sedan');
 
@@ -199,7 +166,7 @@ const range = $('range'), DESC = {Harian:'Urusan kerja, majlis, atau kereta send
 function term(){
   const d = +range.value, p = planFor(d);
   $('days').firstElementChild.textContent = d; $('tPlan').textContent = `Pakej ${p}`; $('tDesc').textContent = DESC[p]; $('tBook').textContent = `Tempah ${d} hari`;
-  range.style.setProperty('--p', (d-1)/44*100 + '%'); range.setAttribute('aria-valuetext', `${d} hari, pakej ${p}`);
+  $('jalan').style.setProperty('--t', (d-1)/44); [...$('ruler').children].forEach(l => l.toggleAttribute('data-on', l.dataset.p === p)); range.setAttribute('aria-valuetext', `${d} hari, pakej ${p}`);
 }
 range.addEventListener('input', term); term();
 $('tBook').addEventListener('click', () => { // isi tarikh pulang ikut bilangan hari; ambil esok 10 pagi jika kosong

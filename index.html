@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Md Wealth Resource | Sewa Kereta Shah Alam, Selangor &amp; KL</title>
 <meta name="description" content="Sewa kereta di Shah Alam, Selangor dan Kuala Lumpur. Sedan, hatchback, SUV, MPV, 4x4, van dan bas. Sewa harian, mingguan atau bulanan, tempah terus melalui WhatsApp.">
-<meta name="theme-color" content="#174f86">
+<meta name="theme-color" content="#080604">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -35,19 +35,17 @@ if(matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches)
 <link rel="apple-touch-icon" href="img/brand/ikon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/kereta/city.webp" type="image/webp" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700&amp;family=Barlow:wght@400;600&amp;display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"AutoRental","name":"Md Wealth Resource","url":"https://ahmadhussam29609-svg.github.io/mdwealth-resources/","image":"https://ahmadhussam29609-svg.github.io/mdwealth-resources/img/kongsi.jpg","telephone":"+601128245301","address":{"@type":"PostalAddress","addressLocality":"Shah Alam","addressRegion":"Selangor","postalCode":"40100","addressCountry":"MY"},"areaServed":["Shah Alam","Selangor","Kuala Lumpur"],"openingHours":"Mo-Su 00:00-23:59"}
 </script>
+<link rel="preload" as="style" href="css/tokens.css"><link rel="preload" as="style" href="css/base.css">
 <link rel="stylesheet" href="css/gaya.css">
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
-  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
   <symbol id="i-wa" viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.3 1.1 1.2-4.2-.3-.4c-1-1.7-1.5-3.5-1.5-5.4C5.4 9.8 10.2 5.1 16 5.1s10.6 4.7 10.6 10.5S21.8 26.1 16 26.1zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></symbol>
 </svg>
 
@@ -58,36 +56,43 @@ if(matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches)
 
 <a class="skip" href="#utama">Terus ke kandungan</a>
 
-<div class="show" id="show" data-tone="dark">
-  <header id="top">
-    <a href="#top" class="brand"><svg class="logo" role="img" aria-label="Md Wealth Resource Car Rental" viewBox="0 0 1270 390"><use href="img/brand/logo.svg#l"/></svg></a>
+<div class="show" id="show">
+  <header id="top" class="container">
+    <a href="#top" class="brand" aria-label="Md Wealth Resource Car Rental, ke atas"><svg class="logo" aria-hidden="true" viewBox="0 0 1270 390"><use href="img/brand/logo.svg#l"/></svg></a>
     <nav aria-label="Menu utama"><a href="#kereta">Kereta</a><a href="#tempoh">Tempoh sewa</a><a href="#soalan">Soalan lazim</a></nav>
-    <a href="#tempah" class="btn btn-solid btn-sm">Tempah</a>
+    <a href="#tempah" class="btn btn-line">Tempah</a>
   </header>
 
   <section class="hero" aria-labelledby="tajuk">
-    <div class="word" id="word" aria-hidden="true"><span>SEDAN</span></div>
-    <div class="car" id="car"><img src="img/kereta/city.webp" alt="" width="1000" height="560" fetchpriority="high"></div>
-    <div class="hero-foot">
-      <div class="hero-copy">
-        <h1 id="tajuk">Sewa kereta di Shah Alam, Selangor dan KL</h1>
-        <p>Pilih kereta, isi borang, terus ke WhatsApp.</p>
-        <a href="#tempah" class="btn btn-solid" id="heroBook">Tempah sedan</a>
-      </div>
-      <div class="pick">
-        <div class="pick-list" id="pick" role="group" aria-label="Pilih jenis kereta"></div>
-        <button type="button" class="pause" id="pause" aria-pressed="false" aria-label="Jeda paparan automatik"><svg class="i"><use href="#i-pause"/></svg></button>
+    <div class="container hero-text">
+      <h1 id="tajuk">Sewa kereta di Shah&nbsp;Alam, Selangor dan KL</h1>
+      <div>
+        <p class="lead">Pilih kereta, isi borang, terus ke WhatsApp.</p>
+        <a href="#tempah" class="btn" id="heroBook">Tempah kereta</a>
       </div>
     </div>
+    <div class="keluarga" id="keluarga" role="img" aria-label="Tujuh jenis kenderaan: bas, van, 4x4, MPV, SUV, hatchback dan sedan">
+      <div class="v v-bas" data-k="bas"><img src="img/kereta/scania.webp" srcset="img/kereta/kecil/scania.webp 480w, img/kereta/scania.webp 1000w" sizes="(min-width: 60rem) 52vw, 100vw" width="1000" height="467" alt="" fetchpriority="high"></div>
+      <div class="v v-van" data-k="van"><img src="img/kereta/hiace.webp" srcset="img/kereta/kecil/hiace.webp 480w, img/kereta/hiace.webp 1000w" sizes="(min-width: 60rem) 27vw, 55vw" width="1000" height="734" alt=""></div>
+      <div class="v v-pickup" data-k="pickup"><img src="img/kereta/dmax.webp" srcset="img/kereta/kecil/dmax.webp 480w, img/kereta/dmax.webp 1000w" sizes="(min-width: 60rem) 27vw, 55vw" width="1000" height="438" alt=""></div>
+      <div class="v v-mpv" data-k="mpv"><img src="img/kereta/alphard.webp" srcset="img/kereta/kecil/alphard.webp 480w, img/kereta/alphard.webp 1000w" sizes="(min-width: 60rem) 27vw, 55vw" width="1000" height="641" alt=""></div>
+      <div class="v v-suv" data-k="suv"><img src="img/kereta/ativa.webp" srcset="img/kereta/kecil/ativa.webp 480w, img/kereta/ativa.webp 1000w" sizes="(min-width: 60rem) 27vw, 55vw" width="1000" height="477" alt=""></div>
+      <div class="v v-hatchback" data-k="hatchback"><img src="img/kereta/myvi.webp" srcset="img/kereta/kecil/myvi.webp 480w, img/kereta/myvi.webp 1000w" sizes="(min-width: 60rem) 27vw, 55vw" width="1000" height="438" alt=""></div>
+      <div class="v v-sedan" data-k="sedan"><img src="img/kereta/vios.webp" srcset="img/kereta/kecil/vios.webp 480w, img/kereta/vios.webp 1000w" sizes="(min-width: 60rem) 27vw, 55vw" width="1000" height="606" alt=""></div>
+    </div>
+    <div class="container pick" id="pick" role="group" aria-label="Pilih jenis kereta"></div>
   </section>
 </div>
 
 <main id="utama">
 <section id="kereta" class="fleet">
-  <div class="wrap">
+  <div class="container">
     <h2>Pilih kereta anda</h2>
     <div class="tabs" id="tabs" role="tablist" aria-label="Jenis kereta"></div>
-    <div class="cars" id="cars" role="tabpanel" aria-labelledby="tab-sedan"></div>
+    <div class="cars" id="cars" role="tabpanel" aria-labelledby="tab-sedan">
+      <div class="pentas" id="pentas" aria-live="polite"></div>
+      <ul class="senarai" id="senarai"></ul>
+    </div>
     <div class="fleet-foot">
       <p>Contoh kereta untuk setiap jenis. Model, warna dan ketersediaan sebenar disahkan oleh admin.</p>
       <button type="button" class="tlink" id="askOther">Cari model lain</button>
@@ -96,25 +101,21 @@ if(matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches)
 </section>
 
 <section id="tempoh" class="term">
-  <div class="wrap">
+  <div class="container term-grid">
     <h2>Berapa lama nak sewa?</h2>
-    <div class="term-grid">
-      <output class="days" id="days" for="range"><b>3</b><span>hari</span></output>
-      <div class="term-info"><b id="tPlan">Pakej Harian</b><p id="tDesc"></p><a href="#tempah" class="btn btn-gold" id="tBook">Tempah 3 hari</a></div>
-    </div>
-    <input type="range" id="range" min="1" max="45" value="3" aria-label="Bilangan hari sewa">
-    <div class="ruler" aria-hidden="true"><span style="--f:6">Harian<small>1 hingga 6 hari</small></span><span style="--f:23">Mingguan<small>7 hingga 29 hari</small></span><span style="--f:16">Bulanan<small>30 hari ke atas</small></span></div>
+    <output class="days" id="days" for="range"><b>3</b> <span>hari</span></output>
+    <div class="term-info"><h3 id="tPlan">Pakej Harian</h3><p id="tDesc"></p><a href="#tempah" class="btn btn-ink" id="tBook">Tempah 3 hari</a></div>
   </div>
+  <div class="jalan" id="jalan">
+    <input type="range" id="range" min="1" max="45" value="3" aria-label="Bilangan hari sewa">
+    <img src="img/kereta/hilux.webp" width="1000" height="412" alt="" loading="lazy">
+  </div>
+  <ul class="container ruler" id="ruler" aria-hidden="true"><li data-p="Harian">Harian <small>1 hingga 6 hari</small></li><li data-p="Mingguan">Mingguan <small>7 hingga 29 hari</small></li><li data-p="Bulanan">Bulanan <small>30 hari ke atas</small></li></ul>
 </section>
 
 <section id="tempah" class="book">
-  <div class="wrap book-grid">
-    <div class="book-head"><h2>Isi borang, kami uruskan selebihnya</h2></div>
-    <aside class="chat" aria-label="Pratonton mesej WhatsApp">
-      <div class="chat-car" id="chatCar"></div>
-      <div class="bubble" id="bubble"></div>
-      <p class="chat-note">Butiran ini akan sampai kepada admin. Lebih selesa bercakap? <a href="tel:+601128245301">011-2824 5301</a>, 24 jam.</p>
-    </aside>
+  <div class="container book-grid">
+    <h2>Isi borang, kami uruskan selebihnya</h2>
     <form class="form" id="form" novalidate>
       <div class="f"><label for="selCar">Kenderaan</label><select name="kereta" id="selCar" required aria-describedby="selCarErr"><option value="">Pilih kenderaan</option></select><p class="ferr" id="selCarErr" role="alert"></p></div>
       <div class="f" id="otherBox" hidden><label for="otherCar">Model yang anda cari</label><input id="otherCar" name="lain" placeholder="Cth: Toyota Vellfire" aria-describedby="otherCarErr"><p class="ferr" id="otherCarErr" role="alert"></p></div>
@@ -129,16 +130,21 @@ if(matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches)
       </div>
       <div class="f"><label for="nama">Nama penuh</label><input id="nama" name="nama" required autocomplete="name" aria-describedby="namaErr"><p class="ferr" id="namaErr" role="alert"></p></div>
       <div class="f"><label for="nota">Catatan <small>(pilihan)</small></label><textarea id="nota" name="nota" rows="2" placeholder="Cth: Perlukan kerusi bayi"></textarea></div>
-      <button class="btn btn-solid btn-block" type="submit"><svg class="wa" aria-hidden="true"><use href="#i-wa"/></svg>Hantar ke WhatsApp</button>
+      <button class="btn btn-ink btn-block" type="submit"><svg class="wa" aria-hidden="true"><use href="#i-wa"/></svg>Hantar ke WhatsApp</button>
       <p class="hint center">Tiada bayaran online di website ini.</p>
     </form>
+    <aside class="chat" aria-label="Pratonton mesej WhatsApp">
+      <div class="chat-car" id="chatCar"></div>
+      <div class="bubble" id="bubble"></div>
+      <p class="chat-note">Butiran ini akan sampai kepada admin. Lebih selesa bercakap? <a href="tel:+601128245301">011-2824 5301</a>, 24 jam.</p>
+    </aside>
   </div>
 </section>
 <section id="soalan" class="faq">
-  <div class="wrap faq-grid">
+  <div class="container faq-grid">
     <h2>Soalan lazim</h2>
-    <div>
-      <details open><summary>Model yang saya nak tiada dalam senarai. Boleh?</summary><p>Boleh minta. Pilih "Model lain" dalam borang dan tulis model yang dicari. Admin akan semak ketersediaan untuk anda. <a href="kredit.html">Sumber gambar</a></p></details>
+    <div class="faq-list">
+      <details><summary>Model yang saya nak tiada dalam senarai. Boleh?</summary><p>Boleh minta. Pilih “Model lain” dalam borang dan tulis model yang dicari. Admin akan semak ketersediaan untuk anda. <a href="kredit.html">Sumber gambar</a></p></details>
       <details><summary>Bila tempahan saya disahkan?</summary><p>Borang ini ialah permintaan tempahan. Tempahan sah selepas admin mengesahkan kenderaan dan harga di WhatsApp.</p></details>
       <details><summary>Macam mana tempoh sewa dikira?</summary><p>Setiap 24 jam dikira sehari. Lebihan jam dibundarkan kepada sehari lagi, dan borang akan tunjukkan kiraannya sebelum anda hantar.</p></details>
       <details><summary>Perlu bayar di website?</summary><p>Tidak. Website ini tidak mengutip sebarang bayaran. Semua urusan dibuat terus dengan admin.</p></details>
@@ -148,9 +154,10 @@ if(matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches)
 </main>
 
 <footer>
-  <div class="wrap foot">
+  <div class="container foot">
+    <p class="foot-tel"><a href="tel:+601128245301">011-2824 5301</a><span>24 jam</span></p>
     <svg class="logo" role="img" aria-label="Md Wealth Resource Car Rental" viewBox="0 0 1270 390"><use href="img/brand/logo.svg#l"/></svg>
-    <p>Shah Alam, Selangor 40100<br><a href="tel:+601128245301">011-2824 5301</a>, 24 jam</p>
+    <p>Shah Alam, Selangor 40100</p>
     <p class="copy">© <span id="yr">2026</span> Md Wealth Resource</p>
   </div>
 </footer>
